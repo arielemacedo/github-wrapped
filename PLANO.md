@@ -135,7 +135,15 @@ Requisitos completos em `atividade-github-wrapped.md`
 - notFound e not-found.tsx para usuário inexistente e telas inválidas.
 - error.tsx com Tentar de novo para falhas e limite da API.
 - Conferir 404, falha de rede e respostas 403/429 sem expor segredos.
-- Aprendizado: pendente.
+- Implementado: validação dos capítulos pela lista em `lib/chapters.ts`,
+  com `notFound()` e mensagem própria em `not-found.tsx`
+- Aprendizado: validei o capítulo recebido no endereço e usei `notFound()`
+  quando ele não está na lista. O arquivo `not-found.tsx` define a mensagem
+  exibida nesse caso
+- Verificação: lint e build passaram; capítulo inválido e retorno a um
+  capítulo válido conferidos no navegador
+- Pendente: usuário inexistente na API, error.tsx com Tentar de novo e
+  verificação de falhas de rede e limites do GitHub
 
 ## 6. Server Components
 
