@@ -26,7 +26,8 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Criar compartilhar como página completa e como modal interceptado,
   usando slot paralelo `@modal`, fallback e fechamento ao navegar.
 - Conferir navegação direta, refresh e abertura do modal por Link.
-- Implementado: rotas `/` e `/ranking`, organizadas no route group `(site)`
+- Implementado: rotas `/`, `/ranking` e `/[usuario]`, organizadas no route
+  group `(site)`. A página do usuário ainda não consulta o GitHub
 - Aprendizado: as pastas dentro de `app`, com um arquivo `page.tsx`,
   definem as rotas. Criei `/ranking` e usei `Link` para navegar entre ela
   e o início. As duas páginas compartilham o mesmo layout
@@ -37,7 +38,15 @@ Requisitos completos em `atividade-github-wrapped.md`
   `@/app/(site)/exemplo`. Sem parênteses, a pasta `site` também entra na URL:
   `app/site/ranking/page.tsx` vira `/site/ranking`. Para navegar até uma
   página, uso `Link` com a URL, sem precisar importar seu `page.tsx`
-- Pendente: rotas dinâmicas e compartilhamento interceptado
+- Aprendizado sobre rotas dinâmicas: aprendi que `[usuario]` captura um
+  trecho variável do endereço e entrega seu valor à página por `params`
+  Ao acessar `/maria`, recebo `usuario = "maria"`. Diferente de
+  `/retrospectiva?usuario=maria`, o nome está no próprio caminho, não depois
+  do `?`. A mesma página atende nomes diferentes, sem criar uma pasta para
+  cada pessoa
+- Verificação da rota de usuário: lint e build passaram; `/arielemacedo`
+  e `/octocat` responderam HTTP 200 com os respectivos nomes
+- Pendente: rota `/[usuario]/[tela]` e compartilhamento interceptado
 
 ## 2. Sistema de layouts
 
