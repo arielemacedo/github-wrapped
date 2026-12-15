@@ -26,7 +26,11 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Criar compartilhar como página completa e como modal interceptado,
   usando slot paralelo `@modal`, fallback e fechamento ao navegar.
 - Conferir navegação direta, refresh e abertura do modal por Link.
-- Aprendizado: pendente.
+- Implementado: rotas `/` e `/ranking`
+- Aprendizado: as pastas dentro de `app`, com um arquivo `page.tsx`,
+  definem as rotas. Criei `/ranking` e usei `Link` para navegar entre ela
+  e o início. As duas páginas compartilham o mesmo layout
+- Pendente: rotas dinâmicas, route group e compartilhamento interceptado
 
 ## 2. Sistema de layouts
 
@@ -138,5 +142,6 @@ Requisitos completos em `atividade-github-wrapped.md`
 
 - Base Next.js 16.5.1 com TypeScript, Tailwind CSS e App Router
 - Página inicial e layout compartilhado implementados
+- Página de ranking provisória, com navegação por Link
 - Lint e build verificados; servidor local na porta 3001
 - Integrações GitHub e Supabase ainda pendentes

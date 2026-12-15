@@ -22,6 +22,7 @@ Verificações: `npm run lint` e `npm run build`
 
 - `app/layout.tsx`: estrutura compartilhada e cabeçalho
 - `app/page.tsx`: página inicial, em `/`
+- `app/ranking/page.tsx`: página de ranking, em `/ranking`
 - `app/globals.css`: estilos globais e Tailwind CSS
 - `public/`: arquivos estáticos
 - `next.config.ts`: configurações do Next.js
