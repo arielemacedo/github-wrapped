@@ -17,6 +17,9 @@ export default async function UserPage({ params }: {
         <Link href={`/${encodeURIComponent(usuario)}/linguagens`} className="underline">
           Ver capítulo: linguagens
         </Link>
+        <Link href={`/${encodeURIComponent(usuario)}/compartilhar`} className="underline">
+          Compartilhar
+        </Link>
       </div>
       <Link href="/" className="mt-6 inline-block underline">
         ← Voltar ao início

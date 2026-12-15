@@ -26,8 +26,9 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Criar compartilhar como página completa e como modal interceptado,
   usando slot paralelo `@modal`, fallback e fechamento ao navegar.
 - Conferir navegação direta, refresh e abertura do modal por Link.
-- Implementado: rotas `/`, `/ranking`, `/[usuario]` e `/[usuario]/[tela]`, organizadas no route
-  group `(site)`. A página do usuário ainda não consulta o GitHub
+- Implementado: rotas `/`, `/ranking`, `/[usuario]`, `/[usuario]/[tela]` e
+  `/[usuario]/compartilhar`, organizadas no route group `(site)`
+  O compartilhamento abre como página completa; ainda não há consulta ao GitHub
 - Aprendizado: as pastas dentro de `app`, com um arquivo `page.tsx`,
   definem as rotas. Criei `/ranking` e usei `Link` para navegar entre ela
   e o início. As duas páginas compartilham o mesmo layout
@@ -48,6 +49,9 @@ Requisitos completos em `atividade-github-wrapped.md`
   e `/octocat` responderam HTTP 200 com os respectivos nomes
 - Aprendizado sobre usuário e tela: apliquei o mesmo conceito de rota dinâmica
   para receber `usuario` e `tela` juntos em `params`
+- Aprendizado sobre rotas fixas e dinâmicas: combinei `[usuario]` com a pasta
+  fixa `compartilhar`. A rota fixa tem prioridade sobre `[tela]`, então
+  `/maria/compartilhar` abre a página de compartilhamento, não um capítulo
 - Pendente: compartilhamento interceptado
 
 ## 2. Sistema de layouts
