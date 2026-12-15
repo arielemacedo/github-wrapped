@@ -78,7 +78,8 @@ Requisitos completos em `atividade-github-wrapped.md`
   sem incluir a capa e sem mudar os endereços
 - Verificação: lint e build passaram; navegação compartilhada presente nos
   capítulos e ausente na capa e na página completa de compartilhamento
-- Pendente: integrar o player e verificar a persistência da barra de progresso
+- Player integrado ao layout compartilhado; pausa preservada entre capítulos
+  e barras de progresso verificadas no navegador
 
 ## 3. Sistema de navegação
 
@@ -98,7 +99,14 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Verificação do temporizador: lint e build passaram; avanço, pausa,
   continuação e chegada ao resumo conferidos no navegador. A pausa permaneceu
   ativa ao trocar de capítulo
-- Pendente: progresso e navegação pelo teclado
+- Implementado: cinco trechos de progresso, com preenchimento do capítulo
+  atual pelo mesmo temporizador do avanço automático
+- Aprendizado sobre progresso: usei o tempo do avanço automático para preencher
+  a barra do capítulo atual. Como ela fica no layout compartilhado, continua
+  montada ao trocar de capítulo e acompanha a pausa do player
+- Verificação do progresso: lint e build passaram; preenchimento, pausa,
+  continuação e troca de capítulo conferidos no navegador
+- Pendente: navegação pelo teclado
 
 ## 4. Loading e streaming
 

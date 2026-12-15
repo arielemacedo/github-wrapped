@@ -37,7 +37,8 @@ Verificações: `npm run lint` e `npm run build`
 - `components/share-content.tsx`: conteúdo compartilhado pela página e pelo modal
 - `components/player/share-modal.tsx`: abertura, foco, Escape e fechamento do modal
 - `components/player/auto-advance.tsx`: avanço em 7 segundos, pausa e continuação;
-  o temporizador para no resumo e não conta o tempo em abas ocultas
+  cinco barras mostram o progresso usando o mesmo temporizador. O player fica
+  no layout compartilhado, para no resumo e não conta o tempo em abas ocultas
 - `lib/chapters.ts`: sequência compartilhada dos cinco capítulos
 - `(site)`: grupo que organiza as páginas sem aparecer no endereço
 - `app/globals.css`: estilos globais e Tailwind CSS
