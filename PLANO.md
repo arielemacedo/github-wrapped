@@ -116,11 +116,15 @@ sem presumir que ela já compreendeu o conteúdo.
   estudante, publicado no YouTube; entregar três links no Classroom.
 - Prazo do enunciado: 16/12/2026.
 
+## Decisões revisadas com a estudante
+
+- Player: avanço automático a cada 7 segundos por tela.
+- Vídeo: duração máxima de 10 minutos, narrado pela estudante, com avaliação
+  crítica do Next.js. Esses valores preenchem os campos [N] do enunciado
+  conforme a decisão da estudante; não são valores informados pelo professor.
+
 ## Pontos para definir juntos
 
-- O enunciado deixa [N] segundos do player e [N] minutos do vídeo em aberto.
-  Sugestão para revisão: player com 7 segundos; confirmar duração do vídeo
-  com o professor antes da gravação.
 - Definir fuso de exibição do ritmo e informar isso na interface.
 - Bônus são opcionais e ficam para depois dos requisitos obrigatórios.
 
