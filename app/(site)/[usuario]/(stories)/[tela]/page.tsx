@@ -1,6 +1,5 @@
 import Link from "next/link";
-
-const chapters = ["numeros", "linguagens", "destaque", "ritmo", "resumo"];
+import { chapters } from "@/lib/chapters";
 
 export default async function StoryPage({ params }: {
   params: Promise<{ usuario: string; tela: string }>;

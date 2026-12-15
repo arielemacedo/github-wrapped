@@ -90,7 +90,15 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Aprendizado: usei o capítulo recebido em `params` para encontrar sua posição
   na sequência e criar os links de anterior e próximo, mantendo o mesmo usuário
 - Verificação: lint e build passaram; destinos dos links conferidos nos cinco capítulos
-- Pendente: progresso, avanço automático e navegação pelo teclado
+- Implementado: avanço automático a cada 7 segundos, com pausa e continuação;
+  reprodução para no resumo
+- Aprendizado sobre avanço automático: usei `useRouter` para avançar ao próximo
+  capítulo após 7 segundos. Adicionei pausa e continuação em um componente
+  cliente, mantendo as páginas no servidor
+- Verificação do temporizador: lint e build passaram; avanço, pausa,
+  continuação e chegada ao resumo conferidos no navegador. A pausa permaneceu
+  ativa ao trocar de capítulo
+- Pendente: progresso e navegação pelo teclado
 
 ## 4. Loading e streaming
 

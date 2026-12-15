@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { AutoAdvance } from "@/components/player/auto-advance";
 
 async function ChapterLinks({ params }: {
   params: Promise<{ usuario: string }>;
@@ -8,13 +9,16 @@ async function ChapterLinks({ params }: {
   const base = `/${encodeURIComponent(usuario)}`;
 
   return (
-    <nav aria-label="Capítulos da retrospectiva" className="flex flex-wrap gap-6">
-      <Link href={`${base}/numeros`} className="underline">Números</Link>
-      <Link href={`${base}/linguagens`} className="underline">Linguagens</Link>
-      <Link href={`${base}/destaque`} className="underline">Destaque</Link>
-      <Link href={`${base}/ritmo`} className="underline">Ritmo</Link>
-      <Link href={`${base}/resumo`} className="underline">Resumo</Link>
-    </nav>
+    <>
+      <nav aria-label="Capítulos da retrospectiva" className="flex flex-wrap gap-6">
+        <Link href={`${base}/numeros`} className="underline">Números</Link>
+        <Link href={`${base}/linguagens`} className="underline">Linguagens</Link>
+        <Link href={`${base}/destaque`} className="underline">Destaque</Link>
+        <Link href={`${base}/ritmo`} className="underline">Ritmo</Link>
+        <Link href={`${base}/resumo`} className="underline">Resumo</Link>
+      </nav>
+      <AutoAdvance usuario={usuario} />
+    </>
   );
 }
 

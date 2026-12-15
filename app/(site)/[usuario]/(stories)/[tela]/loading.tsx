@@ -1,3 +1,3 @@
 export default function Loading() {
-  return <p className="p-8" role="status">Carregando o capítulo…</p>;
+  return <p className="p-8" role="status" data-story-loading>Carregando o capítulo…</p>;
 }
