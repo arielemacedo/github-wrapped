@@ -52,6 +52,8 @@ Verificações: `npm run lint` e `npm run build`
   As setas ← e → navegam entre os capítulos, inclusive durante a pausa;
   atalhos não atuam em campos de edição ou com o modal aberto
 - `lib/chapters.ts`: sequência compartilhada dos cinco capítulos
+- `lib/metrics.ts`: calcula quantidade de repositórios, total de estrelas,
+  top 5 linguagens e repositório destaque a partir da lista já buscada
 - `(site)`: grupo que organiza as páginas sem aparecer no endereço
 - `app/globals.css`: estilos globais e Tailwind CSS
 - `public/`: arquivos estáticos
@@ -60,13 +62,21 @@ Verificações: `npm run lint` e `npm run build`
 
 ## Estado atual
 
-Capa com perfil público real do GitHub; capítulos e ranking ainda provisórios,
-sem métricas calculadas ou integração com o banco
+Capa com perfil público real do GitHub; capítulos e ranking ainda provisórios
+Os cálculos dos repositórios estão preparados, mas ainda não alimentam as telas
+e não há integração com o banco
 
 A função `getGitHubRepositories` está preparada para a próxima etapa de métricas,
 mas ainda não é chamada pelas telas. Retorna uma lista vazia para perfis sem
 repositórios e `null` para usuário não encontrado ou nome inválido; falhas em
 qualquer página interrompem a consulta, sem devolver uma lista parcial
+
+`calculateRepositoryMetrics` recebe a lista completa e não faz novas consultas
+A linguagem considerada é a principal de cada repositório; repositórios sem
+linguagem entram no total e nas estrelas, mas não no ranking de linguagens
+Empates usam ordem alfabética. Sem repositórios, os totais são zero, o ranking
+é vazio e o destaque é `null`. Esses números retratam os repositórios atuais,
+sem filtrar o ano de criação ou representar apenas a atividade anual
 
 ## Configuração da API
 

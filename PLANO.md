@@ -196,7 +196,16 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Verificação dos repositórios: lint e build passaram; consulta real retornou
   12 repositórios públicos. Dez cenários controlados cobriram paginação de
   205 resultados, término, lista vazia, nome inválido, 404 e falhas 403/429/500
-- Pendente: eventos, métricas e persistência no Supabase;
+- Implementado: `calculateRepositoryMetrics` em `lib/metrics.ts`, com quantidade
+  de repositórios, soma de estrelas, top 5 linguagens e repositório destaque
+  Repositórios sem linguagem continuam nos totais; empates usam ordem alfabética
+- Aprendizado sobre métricas: separei a busca dos dados dos cálculos. A função
+  de métricas recebe os repositórios já carregados e calcula os destaques sem
+  fazer novas consultas ao GitHub
+- Verificação das métricas: oito cenários controlados passaram, incluindo
+  lista vazia, empates, limite de cinco linguagens e preservação dos dados
+  recebidos. Lint e build passaram
+- Pendente: eventos, métricas de ritmo e persistência no Supabase;
   as telas da retrospectiva ainda precisam passar a ler os dados salvos no banco
 
 ## 8. Sistema de cache
