@@ -85,7 +85,12 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Links entre telas, useRouter para avanço automático e teclado.
 - Implementar progresso, voltar, avançar e parar no resumo.
 - Verificar cliques, setas, temporizador e limpeza dos listeners.
-- Aprendizado: pendente.
+- Implementado: links de anterior e próximo nos cinco capítulos; o primeiro
+  só avança e o resumo oferece o link de compartilhamento
+- Aprendizado: usei o capítulo recebido em `params` para encontrar sua posição
+  na sequência e criar os links de anterior e próximo, mantendo o mesmo usuário
+- Verificação: lint e build passaram; destinos dos links conferidos nos cinco capítulos
+- Pendente: progresso, avanço automático e navegação pelo teclado
 
 ## 4. Loading e streaming
 
