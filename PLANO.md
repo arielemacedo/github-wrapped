@@ -1,25 +1,21 @@
 # Plano — GitHub Wrapped
 
-Status: aguardando revisão conjunta antes da implementação.
+Status: planejamento inicial
 
-## Objetivo e acordos
+## Objetivo
 
-Construir a retrospectiva pública do GitHub com Next.js 16, App Router,
-TypeScript, Tailwind CSS e Supabase, sem backend separado, publicada na Vercel.
-Fonte dos requisitos: `atividade-github-wrapped.md`, copiada do Classroom.
+Construir uma retrospectiva pública do GitHub com Next.js 16, App Router,
+TypeScript, Tailwind CSS e Supabase, sem backend separado, publicada na Vercel
 
-Trabalharemos uma etapa por vez: explicar, implementar, executar, verificar,
-registrar o aprendizado e fazer um commit. Só avançaremos após a compreensão
-da etapa. Os registros de aprendizado serão escritos junto com a estudante,
-sem presumir que ela já compreendeu o conteúdo.
+Requisitos completos em `atividade-github-wrapped.md`
 
-## Preparação (depois da revisão)
+## Preparação
 
 - Criar a base com create-next-app, conferir que a versão é Next.js 16,
   ler o AGENTS.md gerado e a documentação da versão instalada.
 - Conferir e habilitar Cache Components explicitamente se necessário.
 - Configurar lint, TypeScript e `.env.example`, sem segredos no Git.
-- Criar o Supabase com a estudante e versionar `supabase/schema.sql` com
+- Configurar o Supabase e versionar `supabase/schema.sql` com
   wrapped, reactions, RLS, leitura pública e contador atômico de visualizações.
 - Guardar GITHUB_TOKEN e SUPABASE_SECRET_KEY somente no servidor.
 - Verificar a base local e registrar o commit de preparação.
@@ -105,6 +101,17 @@ sem presumir que ela já compreendeu o conteúdo.
 - Integrar registro de visita ao player; verificar contagem e concorrência.
 - Aprendizado: pendente.
 
+## Bônus escolhido — autenticação com GitHub
+
+- Implementar após os requisitos obrigatórios: login com GitHub pelo
+  Supabase Auth, área “Meus Wrappeds” e `proxy.ts` protegendo essa área.
+- Associar os Wrappeds à pessoa autenticada para listar os seus registros,
+  mantendo públicas as retrospectivas compartilhadas.
+- Verificar login, logout, retorno da autenticação e acesso à área protegida.
+- Os demais bônus (avatares otimizados e comparação de usuários) ficam fora
+  do escopo por enquanto.
+- Aprendizado: pendente.
+
 ## Conclusão e entregáveis
 
 - Home com formulário e mais vistos; capa com avatar/nome/ano; cinco telas;
@@ -112,24 +119,18 @@ sem presumir que ela já compreendeu o conteúdo.
 - README com execução, variáveis e tabela requisito → arquivos reais.
 - Executar lint, checagem de tipos, build e verificar fluxos completos.
 - Publicar na Vercel com banco em nuvem e conferir URL pública.
-- Preparar roteiro de avaliação crítica do Next.js; vídeo narrado pela
-  estudante, publicado no YouTube; entregar três links no Classroom.
+- Preparar vídeo narrado com avaliação crítica do Next.js, publicar no
+  YouTube e entregar os três links no Classroom.
 - Prazo do enunciado: 16/12/2026.
 
-## Decisões revisadas com a estudante
+## Configurações do projeto
 
-- Player: avanço automático a cada 7 segundos por tela.
-- Vídeo: duração máxima de 10 minutos, narrado pela estudante, com avaliação
-  crítica do Next.js. Esses valores preenchem os campos [N] do enunciado
-  conforme a decisão da estudante; não são valores informados pelo professor.
+- Player: 7 segundos por tela
+- Vídeo: até 10 minutos
+- Ritmo: fuso de Brasília (`America/Sao_Paulo`), informado na interface
+- Bônus: login GitHub via Supabase Auth, área Meus Wrappeds e proteção com `proxy.ts`
 
-## Pontos para definir juntos
+## Progresso
 
-- Definir fuso de exibição do ritmo e informar isso na interface.
-- Bônus são opcionais e ficam para depois dos requisitos obrigatórios.
-
-## Registro de progresso
-
-- Preparação documental: enunciado copiado, plano elaborado e Git iniciado.
-- Revisão pela estudante: pendente.
-- Implementação: não iniciada, conforme a sequência pedida pelo professor.
+- Enunciado e plano inicial preparados
+- Implementação ainda não iniciada
