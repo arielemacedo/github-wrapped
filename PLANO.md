@@ -26,7 +26,7 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Criar compartilhar como página completa e como modal interceptado,
   usando slot paralelo `@modal`, fallback e fechamento ao navegar.
 - Conferir navegação direta, refresh e abertura do modal por Link.
-- Implementado: rotas `/`, `/ranking` e `/[usuario]`, organizadas no route
+- Implementado: rotas `/`, `/ranking`, `/[usuario]` e `/[usuario]/[tela]`, organizadas no route
   group `(site)`. A página do usuário ainda não consulta o GitHub
 - Aprendizado: as pastas dentro de `app`, com um arquivo `page.tsx`,
   definem as rotas. Criei `/ranking` e usei `Link` para navegar entre ela
@@ -46,7 +46,9 @@ Requisitos completos em `atividade-github-wrapped.md`
   cada pessoa
 - Verificação da rota de usuário: lint e build passaram; `/arielemacedo`
   e `/octocat` responderam HTTP 200 com os respectivos nomes
-- Pendente: rota `/[usuario]/[tela]` e compartilhamento interceptado
+- Aprendizado sobre usuário e tela: apliquei o mesmo conceito de rota dinâmica
+  para receber `usuario` e `tela` juntos em `params`
+- Pendente: compartilhamento interceptado
 
 ## 2. Sistema de layouts
 

@@ -25,6 +25,8 @@ Verificações: `npm run lint` e `npm run build`
 - `app/(site)/ranking/page.tsx`: página de ranking, em `/ranking`
 - `app/(site)/[usuario]/page.tsx`: página que recebe o nome pela URL, sem consulta ao GitHub
 - `app/(site)/[usuario]/loading.tsx`: espera enquanto a página do usuário carrega
+- `app/(site)/[usuario]/[tela]/page.tsx`: recebe o usuário e o capítulo pelo endereço
+- `app/(site)/[usuario]/[tela]/loading.tsx`: espera enquanto o capítulo carrega
 - `(site)`: grupo que organiza as páginas sem aparecer no endereço
 - `app/globals.css`: estilos globais e Tailwind CSS
 - `public/`: arquivos estáticos
