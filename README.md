@@ -39,6 +39,8 @@ Verificações: `npm run lint` e `npm run build`
 - `components/player/auto-advance.tsx`: avanço em 7 segundos, pausa e continuação;
   cinco barras mostram o progresso usando o mesmo temporizador. O player fica
   no layout compartilhado, para no resumo e não conta o tempo em abas ocultas
+  As setas ← e → navegam entre os capítulos, inclusive durante a pausa;
+  atalhos não atuam em campos de edição ou com o modal aberto
 - `lib/chapters.ts`: sequência compartilhada dos cinco capítulos
 - `(site)`: grupo que organiza as páginas sem aparecer no endereço
 - `app/globals.css`: estilos globais e Tailwind CSS

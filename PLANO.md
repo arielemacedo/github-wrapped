@@ -106,7 +106,15 @@ Requisitos completos em `atividade-github-wrapped.md`
   montada ao trocar de capítulo e acompanha a pausa do player
 - Verificação do progresso: lint e build passaram; preenchimento, pausa,
   continuação e troca de capítulo conferidos no navegador
-- Pendente: navegação pelo teclado
+- Implementado: setas esquerda e direita para navegar entre capítulos,
+  respeitando os limites e a pausa, sem atuar em campos de edição ou no modal
+- Aprendizado sobre teclado: usei o evento `keydown` para identificar as setas
+  e navegar com `useRouter`, respeitando os limites dos capítulos. O listener
+  é removido antes de atualizar a função e ao sair do player, para não acumular
+  funções escutando a mesma tecla e disparar várias navegações com um só aperto
+- Verificação do teclado: lint e build passaram; setas, limites, pausa e
+  bloqueio durante o modal conferidos no navegador. O relógio e o progresso
+  reiniciam ao mudar de capítulo, inclusive ao voltar do resumo
 
 ## 4. Loading e streaming
 

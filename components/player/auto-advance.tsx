@@ -17,9 +17,13 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
   const next = index >= 0 ? chapters[index + 1] : undefined;
   const currentPercent = progress.path === pathname ? progress.percent : 0;
 
+  if (progress.path !== pathname) {
+    setProgress({ path: pathname, percent: 0 });
+  }
+
   useEffect(() => {
-    if (!next || paused) return;
     if (clock.current.path !== pathname) clock.current = { path: pathname, elapsed: 0 };
+    if (!next || paused) return;
     let lastTick = performance.now();
 
     const timer = window.setInterval(() => {
@@ -45,6 +49,28 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
     };
   }, [base, next, pathname, paused, router]);
 
+  useEffect(() => {
+    if (index < 0) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || event.defaultPrevented) return;
+      if (document.querySelector("dialog[open], [data-story-loading]")) return;
+
+      const target = event.target;
+      if (target instanceof HTMLElement && (
+        target.isContentEditable || target.closest("input, textarea, select, [role='slider']")
+      )) return;
+
+      event.preventDefault();
+      const destination = event.key === "ArrowLeft" ? chapters[index - 1] : next;
+      if (destination) router.push(`${base}/${destination}`, { scroll: false });
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [base, index, next, router]);
+
   if (index < 0) return null;
   return (
     <div className="mt-4">
@@ -56,6 +82,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
             className="h-2 min-w-0 flex-1 accent-purple-500" />
         ))}
       </div>
+      <p className="mt-2 text-sm">Use ← e → para voltar ou avançar entre os capítulos</p>
       {!next ? (
         <p className="mt-4">Último capítulo — você chegou ao resumo</p>
       ) : (
