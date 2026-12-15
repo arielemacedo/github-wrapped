@@ -149,8 +149,10 @@ Requisitos completos em `atividade-github-wrapped.md`
   para repetir o carregamento, enquanto o player aguarda a recuperação
 - Verificação: falha temporária e recuperação pelo botão testadas em uma
   sessão separada; código temporário removido e lint e build finais passaram
-- Pendente: usuário inexistente na API e verificação de falhas de rede e
-  limites reais do GitHub
+- Implementado: usuário inexistente no GitHub aciona notFound() na capa;
+  error.tsx do usuário oferece Tentar de novo para falhas na consulta
+- Verificação do perfil: dois perfis públicos e um nome inexistente conferidos
+- Pendente: verificação específica de falhas de rede e limites reais do GitHub
 
 ## 6. Server Components
 
@@ -158,7 +160,11 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Limitar componentes cliente ao player, reações e formulário, além do
   error.tsx que o Next.js exige como Client Component.
 - Verificar fronteiras servidor/cliente e explicar essa exceção obrigatória.
-- Aprendizado: pendente.
+- Implementado: a capa consulta o perfil em um Server Component; lib/github.ts
+  usa `server-only` e o token opcional fica restrito ao servidor
+- Aprendizado: busquei o perfil público do GitHub em uma função do servidor
+  e usei o resultado na capa. A página recebe o usuário pela URL, espera a
+  consulta com `await` e mostra os dados retornados
 
 ## 7. Busca de dados
 
@@ -169,7 +175,16 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Mostrar que ritmo cobre apenas os últimos 30 dias, até 300 eventos;
   não apresentar contagens atuais de perfil como atividade anual completa.
 - Ler as telas do banco e verificar métricas com exemplos conhecidos.
-- Aprendizado: pendente.
+- Implementado: perfil público real na capa, com nome, avatar e descrição;
+  consulta direta e sem cache nesta etapa
+- Aprendizado sobre token: `GITHUB_TOKEN` é uma credencial usada pelo aplicativo
+  nas consultas à API e é diferente do login com GitHub. Os dados públicos
+  funcionam sem token; um token pessoal normalmente amplia o limite de 60
+  consultas por hora por IP para 5.000 por hora. Se configurado, fica em
+  `.env.local`, fora do Git, e é lido somente no servidor
+- Verificação: lint e build passaram; perfis reais e usuário inexistente testados
+- Pendente: repositórios, eventos, métricas e persistência no Supabase;
+  as telas da retrospectiva ainda precisam passar a ler os dados salvos no banco
 
 ## 8. Sistema de cache
 

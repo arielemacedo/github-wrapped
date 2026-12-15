@@ -1,15 +1,22 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getGitHubProfile } from "@/lib/github";
 
 export default async function UserPage({ params }: {
   params: Promise<{ usuario: string }>;
 }) {
   const { usuario } = await params;
+  const profile = await getGitHubProfile(usuario);
+  if (!profile) notFound();
 
   return (
     <main className="p-8">
-      <h1 className="text-3xl font-bold">Retrospectiva de {usuario}</h1>
-      <p className="mt-4">O nome acima foi recebido pelo endereço da página.</p>
-      <p className="mt-2">Ainda não estamos buscando dados do GitHub.</p>
+      <picture>
+        <img src={profile.avatar_url} alt={`Avatar de ${profile.login}`} width={96} height={96} className="mb-4 rounded-full" />
+      </picture>
+      <h1 className="text-3xl font-bold">Retrospectiva de {profile.name || profile.login}</h1>
+      <p className="mt-4">@{profile.login} · 2026</p>
+      {profile.bio && <p className="mt-2">{profile.bio}</p>}
       <div className="mt-6 flex flex-wrap gap-6">
         <Link href={`/${encodeURIComponent(usuario)}/numeros`} className="underline">
           Ver capítulo: números

@@ -24,7 +24,10 @@ Verificações: `npm run lint` e `npm run build`
 - `app/(site)/page.tsx`: página inicial, em `/`
 - `app/(site)/ranking/page.tsx`: ranking em `/ranking`, com dois Suspense
   independentes para as listas; consultas e streaming real pendentes do banco
-- `app/(site)/[usuario]/page.tsx`: página que recebe o nome pela URL, sem consulta ao GitHub
+- `app/(site)/[usuario]/page.tsx`: capa com perfil público do GitHub buscado no servidor
+- `lib/github.ts`: consulta ao perfil; módulo restrito ao servidor com `server-only`
+- `app/(site)/[usuario]/not-found.tsx`: usuário não encontrado
+- `app/(site)/[usuario]/error.tsx`: falha na consulta do perfil, com Tentar de novo
 - `app/(site)/[usuario]/loading.tsx`: espera enquanto a página do usuário carrega
 - `app/(site)/[usuario]/(stories)/layout.tsx`: estrutura e navegação compartilhadas pelos capítulos
 - `app/(site)/[usuario]/(stories)/[tela]/page.tsx`: recebe o usuário e o capítulo pelo endereço
@@ -55,4 +58,14 @@ Verificações: `npm run lint` e `npm run build`
 
 ## Estado atual
 
-Páginas básicas para estudo, sem dados reais ou integração com o banco
+Capa com perfil público real do GitHub; capítulos e ranking ainda provisórios,
+sem métricas calculadas ou integração com o banco
+
+## Configuração da API
+
+A consulta ao perfil funciona sem token. Opcionalmente, configure `GITHUB_TOKEN`
+em `.env.local`, usando `.env.example` como referência; nunca use o prefixo
+`NEXT_PUBLIC_` nesse segredo. O arquivo `.env.local` fica fora do Git
+
+A consulta atual é direta e sem cache. A geração, persistência e leitura das
+retrospectivas pelo banco serão implementadas nas próximas etapas
