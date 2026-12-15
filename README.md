@@ -31,6 +31,8 @@ Verificações: `npm run lint` e `npm run build`
 - `app/(site)/[usuario]/(stories)/[tela]/loading.tsx`: espera enquanto o capítulo carrega
 - `app/(site)/[usuario]/(stories)/[tela]/not-found.tsx`: mensagem para capítulos
   inválidos, acionada por `notFound()` na página
+- `app/(site)/[usuario]/(stories)/[tela]/error.tsx`: falhas inesperadas do capítulo,
+  com Tentar de novo usando `retry()`; o player aguarda a recuperação
 - `(stories)`: grupo exclusivo dos capítulos, sem alterar a URL; o layout fica
   acima de `[tela]` para ser compartilhado quando o capítulo muda
 - `app/(site)/[usuario]/compartilhar/page.tsx`: compartilhamento em página completa

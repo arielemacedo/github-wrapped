@@ -30,7 +30,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
       const now = performance.now();
       const delta = now - lastTick;
       lastTick = now;
-      if (document.hidden || document.querySelector("dialog[open], [data-story-loading]")) return;
+      if (document.hidden || document.querySelector("dialog[open], [data-story-loading], [data-story-error]")) return;
 
       clock.current.elapsed += delta;
       setProgress({ path: pathname, percent: Math.min(100, clock.current.elapsed / DURATION * 100) });
@@ -55,7 +55,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || event.defaultPrevented) return;
-      if (document.querySelector("dialog[open], [data-story-loading]")) return;
+      if (document.querySelector("dialog[open], [data-story-loading], [data-story-error]")) return;
 
       const target = event.target;
       if (target instanceof HTMLElement && (

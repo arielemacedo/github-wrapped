@@ -142,8 +142,15 @@ Requisitos completos em `atividade-github-wrapped.md`
   exibida nesse caso
 - Verificação: lint e build passaram; capítulo inválido e retorno a um
   capítulo válido conferidos no navegador
-- Pendente: usuário inexistente na API, error.tsx com Tentar de novo e
-  verificação de falhas de rede e limites do GitHub
+- Implementado: error.tsx nos capítulos, com Tentar de novo e suspensão do
+  avanço automático e das setas enquanto a falha estiver presente
+- Aprendizado sobre recuperação: criei `error.tsx` para mostrar uma mensagem
+  quando o capítulo falha ao carregar. O botão Tentar de novo usa `retry()`
+  para repetir o carregamento, enquanto o player aguarda a recuperação
+- Verificação: falha temporária e recuperação pelo botão testadas em uma
+  sessão separada; código temporário removido e lint e build finais passaram
+- Pendente: usuário inexistente na API e verificação de falhas de rede e
+  limites reais do GitHub
 
 ## 6. Server Components
 
