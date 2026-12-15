@@ -26,11 +26,18 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Criar compartilhar como página completa e como modal interceptado,
   usando slot paralelo `@modal`, fallback e fechamento ao navegar.
 - Conferir navegação direta, refresh e abertura do modal por Link.
-- Implementado: rotas `/` e `/ranking`
+- Implementado: rotas `/` e `/ranking`, organizadas no route group `(site)`
 - Aprendizado: as pastas dentro de `app`, com um arquivo `page.tsx`,
   definem as rotas. Criei `/ranking` e usei `Link` para navegar entre ela
   e o início. As duas páginas compartilham o mesmo layout
-- Pendente: rotas dinâmicas, route group e compartilhamento interceptado
+- Aprendizado sobre route groups: eu não sabia como funcionavam as pastas
+  entre parênteses. Aprendi que `(site)` organiza os arquivos sem aparecer
+  na URL: `app/(site)/ranking/page.tsx` continua sendo `/ranking`
+  Nos imports, os parênteses continuam no caminho real do arquivo, como
+  `@/app/(site)/exemplo`. Sem parênteses, a pasta `site` também entra na URL:
+  `app/site/ranking/page.tsx` vira `/site/ranking`. Para navegar até uma
+  página, uso `Link` com a URL, sem precisar importar seu `page.tsx`
+- Pendente: rotas dinâmicas e compartilhamento interceptado
 
 ## 2. Sistema de layouts
 
