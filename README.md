@@ -22,7 +22,8 @@ Verificações: `npm run lint` e `npm run build`
 
 - `app/layout.tsx`: estrutura compartilhada e cabeçalho
 - `app/(site)/page.tsx`: página inicial, em `/`
-- `app/(site)/ranking/page.tsx`: página de ranking, em `/ranking`
+- `app/(site)/ranking/page.tsx`: ranking em `/ranking`, com dois Suspense
+  independentes para as listas; consultas e streaming real pendentes do banco
 - `app/(site)/[usuario]/page.tsx`: página que recebe o nome pela URL, sem consulta ao GitHub
 - `app/(site)/[usuario]/loading.tsx`: espera enquanto a página do usuário carrega
 - `app/(site)/[usuario]/(stories)/layout.tsx`: estrutura e navegação compartilhadas pelos capítulos

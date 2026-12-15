@@ -121,7 +121,14 @@ Requisitos completos em `atividade-github-wrapped.md`
 - loading.tsx nas telas da retrospectiva.
 - Pelo menos dois Suspense independentes na Home ou Ranking.
 - Verificar fallbacks e carregamento independente com atraso controlado.
-- Aprendizado: pendente.
+- Implementado: loading.tsx nos capítulos e dois Suspense independentes no
+  Ranking, com mensagens de espera para Mais vistos e Mais reagidos
+- Aprendizado: separei o ranking em dois Suspense para que cada lista tenha
+  sua própria mensagem de carregamento, permitindo que uma apareça enquanto
+  a outra ainda busca dados
+- Verificação: lint e build passaram; as duas áreas aparecem em `/ranking`
+- Pendente: integrar as consultas e verificar os fallbacks e o streaming com
+  dados reais. As listas atuais são provisórias e não fazem consultas
 
 ## 5. Tratamento de erros
 
