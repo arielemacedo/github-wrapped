@@ -1,6 +1,6 @@
 # Plano — GitHub Wrapped
 
-Status: planejamento inicial
+Status: desenvolvimento inicial
 
 ## Objetivo
 
@@ -34,7 +34,11 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Layout persistente do player entre as cinco telas: números, linguagens,
   destaque, ritmo e resumo. Garantir que a barra não remonte ao trocar tela.
 - Conferir persistência e hierarquia de layouts.
-- Aprendizado: pendente.
+- Implementado: layout raiz com cabeçalho, metadata e next/font
+- Aprendizado: o `page.tsx` define o conteúdo da página e o `layout.tsx`
+  define a estrutura compartilhada. O `children` recebe e exibe a página
+  na posição escolhida no layout
+- Pendente: layout persistente do player
 
 ## 3. Sistema de navegação
 
@@ -132,5 +136,7 @@ Requisitos completos em `atividade-github-wrapped.md`
 
 ## Progresso
 
-- Enunciado e plano inicial preparados
-- Implementação ainda não iniciada
+- Base Next.js 16.5.1 com TypeScript, Tailwind CSS e App Router
+- Página inicial e layout compartilhado implementados
+- Lint e build verificados; servidor local na porta 3001
+- Integrações GitHub e Supabase ainda pendentes
