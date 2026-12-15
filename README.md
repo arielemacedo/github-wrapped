@@ -27,7 +27,12 @@ Verificações: `npm run lint` e `npm run build`
 - `app/(site)/[usuario]/loading.tsx`: espera enquanto a página do usuário carrega
 - `app/(site)/[usuario]/[tela]/page.tsx`: recebe o usuário e o capítulo pelo endereço
 - `app/(site)/[usuario]/[tela]/loading.tsx`: espera enquanto o capítulo carrega
-- `app/(site)/[usuario]/compartilhar/page.tsx`: página de compartilhamento, ainda sem modal
+- `app/(site)/[usuario]/compartilhar/page.tsx`: compartilhamento em página completa
+- `app/(site)/[usuario]/layout.tsx`: exibe a página e o slot paralelo `modal`
+- `app/(site)/[usuario]/@modal/(.)compartilhar/page.tsx`: intercepta a navegação
+  por Link para abrir o compartilhamento como modal
+- `components/share-content.tsx`: conteúdo compartilhado pela página e pelo modal
+- `components/player/share-modal.tsx`: abertura, foco, Escape e fechamento do modal
 - `(site)`: grupo que organiza as páginas sem aparecer no endereço
 - `app/globals.css`: estilos globais e Tailwind CSS
 - `public/`: arquivos estáticos

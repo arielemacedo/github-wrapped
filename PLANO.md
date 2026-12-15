@@ -28,7 +28,8 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Conferir navegação direta, refresh e abertura do modal por Link.
 - Implementado: rotas `/`, `/ranking`, `/[usuario]`, `/[usuario]/[tela]` e
   `/[usuario]/compartilhar`, organizadas no route group `(site)`
-  O compartilhamento abre como página completa; ainda não há consulta ao GitHub
+  O compartilhamento abre como modal por Link e como página completa no acesso
+  direto ou ao atualizar. Ainda não há consulta ao GitHub
 - Aprendizado: as pastas dentro de `app`, com um arquivo `page.tsx`,
   definem as rotas. Criei `/ranking` e usei `Link` para navegar entre ela
   e o início. As duas páginas compartilham o mesmo layout
@@ -52,7 +53,13 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Aprendizado sobre rotas fixas e dinâmicas: combinei `[usuario]` com a pasta
   fixa `compartilhar`. A rota fixa tem prioridade sobre `[tela]`, então
   `/maria/compartilhar` abre a página de compartilhamento, não um capítulo
-- Pendente: compartilhamento interceptado
+- Aprendizado sobre o modal: aprendi que `@modal` cria um espaço que o layout
+  recebe e exibe junto de `children`. A rota `(.)compartilhar` faz o
+  compartilhamento aparecer nesse espaço ao clicar no link, mantendo a capa
+  por trás. Ao abrir o endereço diretamente ou atualizar a página, aparece
+  a página completa
+- Verificação do compartilhamento: lint e build passaram; abertura por Link,
+  fechamento com Escape e acesso direto à página completa verificados
 
 ## 2. Sistema de layouts
 
