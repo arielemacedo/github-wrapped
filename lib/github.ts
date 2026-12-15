@@ -7,23 +7,38 @@ export type GitHubProfile = {
   avatar_url: string;
 };
 
-export async function getGitHubProfile(usuario: string): Promise<GitHubProfile | null> {
-  if (!/^[a-zA-Z0-9-]{1,39}$/.test(usuario)) return null;
+export type GitHubRepository = {
+  id: number;
+  name: string;
+  full_name: string;
+  description: string | null;
+  html_url: string;
+  language: string | null;
+  stargazers_count: number;
+};
 
+async function requestGitHub(path: string): Promise<Response | null> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
     "X-GitHub-Api-Version": "2026-03-10",
   };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
-  const response = await fetch(`https://api.github.com/users/${encodeURIComponent(usuario)}`, {
+  const response = await fetch(`https://api.github.com${path}`, {
     headers,
     cache: "no-store",
     signal: AbortSignal.timeout(10_000),
   });
 
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error("Não foi possível consultar o perfil público no GitHub");
+  if (!response.ok) throw new Error("Não foi possível consultar os dados públicos no GitHub");
+  return response;
+}
+
+export async function getGitHubProfile(usuario: string): Promise<GitHubProfile | null> {
+  if (!/^[a-zA-Z0-9-]{1,39}$/.test(usuario)) return null;
+  const response = await requestGitHub(`/users/${encodeURIComponent(usuario)}`);
+  if (!response) return null;
 
   const profile: GitHubProfile = await response.json();
   return {
@@ -32,4 +47,33 @@ export async function getGitHubProfile(usuario: string): Promise<GitHubProfile |
     bio: profile.bio,
     avatar_url: profile.avatar_url,
   };
+}
+
+export async function getGitHubRepositories(usuario: string): Promise<GitHubRepository[] | null> {
+  if (!/^[a-zA-Z0-9-]{1,39}$/.test(usuario)) return null;
+  const repositories: GitHubRepository[] = [];
+  let page = 1;
+
+  while (true) {
+    const response = await requestGitHub(
+      `/users/${encodeURIComponent(usuario)}/repos?type=owner&sort=full_name&direction=asc&per_page=100&page=${page}`,
+    );
+    if (!response) return null;
+
+    const pageRepositories: GitHubRepository[] = await response.json();
+    repositories.push(...pageRepositories.map((repository) => ({
+      id: repository.id,
+      name: repository.name,
+      full_name: repository.full_name,
+      description: repository.description,
+      html_url: repository.html_url,
+      language: repository.language,
+      stargazers_count: repository.stargazers_count,
+    })));
+
+    // O GitHub informa no cabeçalho Link se existe uma próxima página.
+    const hasNextPage = response.headers.get("link")?.includes('rel="next"');
+    if (!hasNextPage) return repositories;
+    page += 1;
+  }
 }

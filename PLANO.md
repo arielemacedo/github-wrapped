@@ -183,7 +183,20 @@ Requisitos completos em `atividade-github-wrapped.md`
   consultas por hora por IP para 5.000 por hora. Se configurado, fica em
   `.env.local`, fora do Git, e é lido somente no servidor
 - Verificação: lint e build passaram; perfis reais e usuário inexistente testados
-- Pendente: repositórios, eventos, métricas e persistência no Supabase;
+- Implementado: busca dos repositórios públicos no servidor, com paginação
+  e seleção dos campos necessários para as métricas; ainda sem uso nas telas
+- Aprendizado sobre paginação: busquei os repositórios em páginas de até 100
+  resultados e reuni as respostas em uma lista. A consulta continua enquanto
+  o GitHub informa que existe uma próxima página no cabeçalho `Link`
+- Aprendizado sobre validação: usei uma expressão regular para conferir se
+  `usuario` tem de 1 a 39 caracteres, contendo apenas letras, números e hífen
+  O `.test(usuario)` verifica a regra e o `!` inverte o resultado; quando o
+  formato não passa, `return null` encerra a função antes da consulta
+  Essa validação básica não confirma se a conta existe no GitHub
+- Verificação dos repositórios: lint e build passaram; consulta real retornou
+  12 repositórios públicos. Dez cenários controlados cobriram paginação de
+  205 resultados, término, lista vazia, nome inválido, 404 e falhas 403/429/500
+- Pendente: eventos, métricas e persistência no Supabase;
   as telas da retrospectiva ainda precisam passar a ler os dados salvos no banco
 
 ## 8. Sistema de cache

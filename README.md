@@ -25,7 +25,9 @@ Verificações: `npm run lint` e `npm run build`
 - `app/(site)/ranking/page.tsx`: ranking em `/ranking`, com dois Suspense
   independentes para as listas; consultas e streaming real pendentes do banco
 - `app/(site)/[usuario]/page.tsx`: capa com perfil público do GitHub buscado no servidor
-- `lib/github.ts`: consulta ao perfil; módulo restrito ao servidor com `server-only`
+- `lib/github.ts`: consulta ao perfil e aos repositórios públicos; módulo restrito
+  ao servidor com `server-only`. Repositórios são buscados em páginas de até 100,
+  até o cabeçalho Link deixar de informar uma próxima página
 - `app/(site)/[usuario]/not-found.tsx`: usuário não encontrado
 - `app/(site)/[usuario]/error.tsx`: falha na consulta do perfil, com Tentar de novo
 - `app/(site)/[usuario]/loading.tsx`: espera enquanto a página do usuário carrega
@@ -60,6 +62,11 @@ Verificações: `npm run lint` e `npm run build`
 
 Capa com perfil público real do GitHub; capítulos e ranking ainda provisórios,
 sem métricas calculadas ou integração com o banco
+
+A função `getGitHubRepositories` está preparada para a próxima etapa de métricas,
+mas ainda não é chamada pelas telas. Retorna uma lista vazia para perfis sem
+repositórios e `null` para usuário não encontrado ou nome inválido; falhas em
+qualquer página interrompem a consulta, sem devolver uma lista parcial
 
 ## Configuração da API
 
