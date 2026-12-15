@@ -67,11 +67,18 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Layout persistente do player entre as cinco telas: números, linguagens,
   destaque, ritmo e resumo. Garantir que a barra não remonte ao trocar tela.
 - Conferir persistência e hierarquia de layouts.
-- Implementado: layout raiz com cabeçalho, metadata e next/font
+- Implementado: layout raiz com cabeçalho, metadata e next/font; layout
+  compartilhado dos capítulos em `(stories)`, acima de `[tela]`
 - Aprendizado: o `page.tsx` define o conteúdo da página e o `layout.tsx`
   define a estrutura compartilhada. O `children` recebe e exibe a página
   na posição escolhida no layout
-- Pendente: layout persistente do player
+- Aprendizado sobre o layout dos capítulos: criei um layout para manter a
+  navegação entre os capítulos, enquanto `children` recebe o capítulo acessado
+  Coloquei essa estrutura em `(stories)` para aplicá-la só aos capítulos,
+  sem incluir a capa e sem mudar os endereços
+- Verificação: lint e build passaram; navegação compartilhada presente nos
+  capítulos e ausente na capa e na página completa de compartilhamento
+- Pendente: integrar o player e verificar a persistência da barra de progresso
 
 ## 3. Sistema de navegação
 
