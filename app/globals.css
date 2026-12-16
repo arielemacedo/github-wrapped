@@ -1981,9 +1981,20 @@ button:disabled {
   .cover-card .story-actions {
     gap: 12px;
     flex-wrap: wrap;
+    align-items: center;
   }
 
-  .cover-card .primary-button,
+  .cover-card .story-actions > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    line-height: 1.2;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .cover-card .story-actions .primary-button,
   .cover-card .secondary-button,
   .update-form button,
   .story-navigation .primary-button,
@@ -1991,7 +2002,7 @@ button:disabled {
     padding: 9px 14px;
     font-size: 12px;
     width: auto;
-    min-height: 0;
+    min-height: 44px;
   }
 }
 
@@ -2032,6 +2043,7 @@ button:disabled {
     background-image: radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.14), transparent 60%);
     background-attachment: fixed;
   }
+
   .stories-shell {
     position: relative;
     border-radius: 18px;
@@ -2041,6 +2053,7 @@ button:disabled {
     padding: 20px 18px;
     overflow: hidden;
   }
+
   .stories-shell::before {
     content: "";
     position: absolute;
@@ -2089,15 +2102,65 @@ button:disabled {
 }
 
 /* A prévia é a mesma imagem oferecida para download */
-.share-image-preview { width: 100%; margin: 24px auto 16px; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--surface); }
-.share-image-preview img { display: block; width: 100%; height: auto; }
-.share-image-preview p { padding: 24px; color: var(--text-secondary); }
-.share-image-buttons { justify-content: center; }
+.share-image-preview {
+  width: 100%;
+  margin: 24px auto 16px;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.share-image-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.share-image-preview p {
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+.share-image-buttons {
+  justify-content: center;
+}
 
 /* Link e cópia em uma única linha, sem botão ocupando toda a largura */
-.share-link-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-.share-link-row .share-input { flex: 1; margin: 0; }
-.share-form .share-copy-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-raised); color: var(--foreground); }
-.share-dialog { scrollbar-width: thin; scrollbar-color: #49414f transparent; }
-.share-dialog::-webkit-scrollbar { width: 5px; }
-.share-dialog::-webkit-scrollbar-thumb { background: #49414f; border-radius: 8px; }
+.share-link-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.share-link-row .share-input {
+  flex: 1;
+  margin: 0;
+}
+
+.share-form .share-copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--foreground);
+}
+
+.share-dialog {
+  scrollbar-width: thin;
+  scrollbar-color: #49414f transparent;
+}
+
+.share-dialog::-webkit-scrollbar {
+  width: 5px;
+}
+
+.share-dialog::-webkit-scrollbar-thumb {
+  background: #49414f;
+  border-radius: 8px;
+}
