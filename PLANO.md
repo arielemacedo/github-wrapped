@@ -213,7 +213,15 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Verificação dos eventos: lint e build passaram; consulta real retornou
   52 eventos públicos. Doze cenários controlados cobriram paginação, limite
   de 300, lista vazia, validação, 404 e falhas
-- Pendente: métricas de ritmo e persistência no Supabase;
+- Implementado: `calculateActivityRhythm` calcula o dia e o período com mais
+  eventos em Brasília, considerando até 300 registros dos últimos 30 dias
+- Aprendizado sobre ritmo: converti as datas dos eventos para o fuso de Brasília
+  antes de contar os dias e horários. Assim, calculei o dia da semana e o período
+  com mais atividade entre os eventos disponíveis
+- Verificação do ritmo: 18 cenários passaram, incluindo virada de dia no fuso,
+  limites dos períodos, janela de 30 dias, empates, eventos repetidos e ausência
+  de dados. Lint e build passaram
+- Pendente: persistência no Supabase;
   as telas da retrospectiva ainda precisam passar a ler os dados salvos no banco
 
 ## 8. Sistema de cache

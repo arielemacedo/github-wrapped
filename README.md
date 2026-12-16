@@ -53,7 +53,7 @@ Verificações: `npm run lint` e `npm run build`
   atalhos não atuam em campos de edição ou com o modal aberto
 - `lib/chapters.ts`: sequência compartilhada dos cinco capítulos
 - `lib/metrics.ts`: calcula quantidade de repositórios, total de estrelas,
-  top 5 linguagens e repositório destaque a partir da lista já buscada
+  top 5 linguagens, repositório destaque e ritmo da atividade pública
 - `(site)`: grupo que organiza as páginas sem aparecer no endereço
 - `app/globals.css`: estilos globais e Tailwind CSS
 - `public/`: arquivos estáticos
@@ -73,10 +73,19 @@ qualquer página interrompem a consulta, sem devolver uma lista parcial
 
 `getGitHubPublicEvents` busca somente eventos públicos em até três páginas de
 100 resultados, parando antes se não houver próxima página. Retém identificador,
-tipo e data/hora para o cálculo do ritmo, ainda não implementado
+tipo e data/hora para o cálculo do ritmo
 A linha do tempo da API cobre os últimos 30 dias e até 300 eventos, não o ano
 inteiro. Lista vazia significa ausência de eventos disponíveis; usuário não
 encontrado ou nome inválido retorna `null`, e falhas interrompem a consulta
+
+`calculateActivityRhythm` calcula o dia e o período com mais eventos no fuso
+`America/Sao_Paulo`, usando até 300 registros dos últimos 30 dias. Os períodos
+são madrugada (00h–05h59), manhã (06h–11h59), tarde (12h–17h59) e noite
+(18h–23h59). Datas inválidas, futuras, antigas e identificadores repetidos
+são ignorados. Sem dados válidos, os destaques são `null`
+Empates seguem a ordem de segunda a domingo e de madrugada a noite
+O resultado representa eventos públicos disponíveis, sem medir horas trabalhadas,
+produtividade ou atividade anual completa; ainda não é exibido nas telas
 
 `calculateRepositoryMetrics` recebe a lista completa e não faz novas consultas
 A linguagem considerada é a principal de cada repositório; repositórios sem
