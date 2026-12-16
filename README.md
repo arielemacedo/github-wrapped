@@ -106,7 +106,7 @@ retrospectivas pelo banco serão implementadas nas próximas etapas
 ## Estrutura do banco
 
 `supabase/schema.sql` prepara a estrutura inicial em um projeto Supabase novo
-O script ainda não foi executado em um banco
+O script foi executado no projeto Supabase da atividade
 
 - `wrapped`: uma retrospectiva por usuário e ano, com métricas em `data` (JSON),
   contador de visualizações e datas de criação e atualização
@@ -118,3 +118,20 @@ As tabelas permitem leitura pública com RLS; as escritas e o incremento ficam
 restritos ao papel `service_role`, que será usado somente no servidor
 O campo `updated_at` deverá ser atualizado pela aplicação ao regravar os dados
 O script não configura autenticação nem conecta a aplicação ao Supabase
+
+## Conexão com o Supabase
+
+`lib/supabase.ts` prepara um cliente exclusivo do servidor com
+`@supabase/supabase-js`. As telas ainda não usam esse cliente
+
+Após criar o projeto no Supabase, preencher em `.env.local`:
+
+- `SUPABASE_URL`: endereço do projeto
+- `SUPABASE_SECRET_KEY`: chave secreta do projeto, usada somente no servidor
+
+Usar `.env.example` como referência, sem substituir valores existentes de outras
+variáveis. Nunca adicionar `NEXT_PUBLIC_` à chave secreta
+O cliente não armazena sessão de login; a autenticação com GitHub será uma etapa
+separada. Projeto e tabelas criados; conexão verificada com `getSupabase()` em
+execução no servidor, consultando as duas tabelas com sucesso, ainda vazias
+As operações de gravação serão implementadas e verificadas nas próximas etapas

@@ -221,14 +221,20 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Verificação do ritmo: 18 cenários passaram, incluindo virada de dia no fuso,
   limites dos períodos, janela de 30 dias, empates, eventos repetidos e ausência
   de dados. Lint e build passaram
-- Preparado: `supabase/schema.sql` com as tabelas `wrapped` e `reactions`,
-  leitura pública e função para incrementar visualizações; ainda não executado
+- Implementado: `supabase/schema.sql` executado no projeto Supabase da atividade,
+  com as tabelas `wrapped` e `reactions`, leitura pública e função para incrementar
+  visualizações
 - Aprendizado sobre banco: entendi que cada linha representa um registro e as
   colunas guardam suas informações. A tabela `wrapped` guarda uma retrospectiva
   por usuário e ano, com as métricas em JSON, e `reactions` liga cada reação à
   retrospectiva pelo `wrapped_id`. O arquivo SQL é a receita para criar essa estrutura
-- Verificação do script: revisão local e conferência de espaços com Git;
-  execução e validação no Supabase pendentes
+- Verificação do script: execução no SQL Editor concluída com sucesso;
+  conexão verificada com `getSupabase()` no servidor, consultando `wrapped` e
+  `reactions` com sucesso, ambas com zero registros, sem inserir dados de teste
+- Preparado: cliente Supabase exclusivo do servidor em `lib/supabase.ts`, com
+  endereço e chave secreta em variáveis de ambiente; ainda sem uso nas telas
+- Aprendizado sobre conexão: configurei a conexão com o Supabase usando variáveis
+  de ambiente e consultei as tabelas pelo servidor
 - Pendente: persistência no Supabase;
   as telas da retrospectiva ainda precisam passar a ler os dados salvos no banco
 
