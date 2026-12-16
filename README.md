@@ -209,9 +209,23 @@ Lint e build passaram
 O Resumo usa `components/wrapped-summary.tsx` para reunir perfil, totais,
 linguagem principal, repositório destaque e ritmo a partir dos dados salvos
 Todos os cinco capítulos consultam a retrospectiva no banco; o componente do
-resumo está separado para reutilização no compartilhamento, ainda pendente
+resumo é reutilizado na página e no modal de compartilhamento
 Resumo real conferido no navegador; cenários controlados cobriram destaques,
 valores zero e ausência de nome, linguagem, repositório e eventos
+
+## Compartilhamento
+
+`components/share-content.tsx` consulta a retrospectiva salva e reutiliza
+`WrappedSummary` na página completa e no modal, com identificador próprio
+para o título do card não se repetir no resumo que permanece atrás do modal
+`components/share-link-form.tsx` monta o link da capa com a origem atual do site
+e usa a área de transferência do navegador, com mensagem de confirmação ou
+seleção do campo para cópia manual quando a operação falha
+Em desenvolvimento, o link usa localhost; após o deploy, usará o domínio publicado
+Não gera arquivo de imagem nem envia mensagens para outras pessoas
+Verificados no navegador: modal, fechamento, página completa e confirmação da
+chamada de cópia. Cenários controlados cobriram URL, cópia e bloqueio da área de
+transferência; lint e build passaram
 Verificado o destaque real no navegador; cenários controlados cobriram ausência,
 descrição, zero estrelas, singular e link externo. Lint e build passaram
 Linguagens verificadas no navegador; cenários controlados cobriram lista vazia,

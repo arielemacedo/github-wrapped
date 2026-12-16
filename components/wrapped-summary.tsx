@@ -1,12 +1,15 @@
 import type { WrappedRecord } from "@/lib/wrapped";
 
-export function WrappedSummary({ wrapped }: { wrapped: WrappedRecord }) {
+export function WrappedSummary({ wrapped, titleId = "summary-title" }: {
+  wrapped: WrappedRecord;
+  titleId?: string;
+}) {
   const { profile, repositories, rhythm } = wrapped.data;
   const topLanguage = repositories.topLanguages[0];
 
   return (
-    <section className="mt-6 max-w-xl rounded-xl border p-6" aria-labelledby="summary-title">
-      <h2 id="summary-title" className="text-2xl font-bold">Resumo · {wrapped.year}</h2>
+    <section className="mt-6 max-w-xl rounded-xl border p-6" aria-labelledby={titleId}>
+      <h2 id={titleId} className="text-2xl font-bold">Resumo · {wrapped.year}</h2>
       <p className="mt-2 font-medium">{profile.name || profile.login} · @{profile.login}</p>
       <dl className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>

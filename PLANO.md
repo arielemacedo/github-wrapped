@@ -305,7 +305,14 @@ Requisitos completos em `atividade-github-wrapped.md`
   dados e reuni os destaques salvos em um componente de resumo reutilizável
 - Verificação do Resumo: dados reais conferidos no navegador; cenários
   controlados cobriram destaques, valores zero e ausência de dados opcionais
-  Lint e build passaram; integração com compartilhamento ainda pendente
+  Lint e build passaram
+- Implementado: página e modal de compartilhamento reutilizam `WrappedSummary`
+  com dados salvos; `ShareLinkForm` oferece o link da capa e botão Copiar link
+- Aprendizado sobre compartilhamento: reutilizei o resumo na página e no modal
+  de compartilhamento e preparei a cópia do link pelo navegador
+- Verificação: modal, fechamento, página completa e confirmação da cópia
+  conferidos no navegador; cenários controlados cobriram URL, cópia e alternativa
+  manual quando bloqueada; lint e build passaram
 - Verificação da tela Ritmo: dados reais conferidos no navegador e cenários
   controlados com e sem eventos, singular/plural, fuso, limites e ausência
   de retrospectiva; lint e build passaram
