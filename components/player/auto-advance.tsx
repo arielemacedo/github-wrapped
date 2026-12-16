@@ -77,7 +77,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
     <div className="story-player">
       <div className="player-toolbar">
         <Link href={base} className="text-link">← Capa</Link>
-        <p>{!next ? "Último capítulo — você chegou ao resumo" : paused ? "Avanço automático pausado · use ← e →" : "7 segundos por tela · use ← e →"}</p>
+        <p>{!next ? "Último capítulo — você chegou ao resumo" : paused ? "Avanço automático pausado" : ""}</p>
         {next && <button type="button" className="player-pause" aria-pressed={paused}
           onClick={() => setPaused((value) => !value)}>{paused ? "Continuar ▶" : "Pausar Ⅱ"}</button>}
       </div>
@@ -86,11 +86,11 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
           <Link key={chapter} href={`${base}/${chapter}`} scroll={false}
             aria-label={`${chapterIndex + 1}. ${chapter}`}
             aria-current={chapterIndex === index ? "step" : undefined}>
-          <progress max={100}
-            value={chapterIndex < index || !next ? 100 : chapterIndex === index ? currentPercent : 0}
-            aria-label={`Progresso do capítulo ${chapter}`}
-            className="player-bar" />
-          <span className="player-step-label">{["Números", "Linguagens", "Destaque", "Ritmo", "Resumo"][chapterIndex]}</span>
+            <progress max={100}
+              value={chapterIndex < index || !next ? 100 : chapterIndex === index ? currentPercent : 0}
+              aria-label={`Progresso do capítulo ${chapter}`}
+              className="player-bar" />
+            <span className="player-step-label">{["Números", "Linguagens", "Destaque", "Ritmo", "Resumo"][chapterIndex]}</span>
           </Link>
         ))}
       </nav>
