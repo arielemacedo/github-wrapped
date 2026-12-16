@@ -64,7 +64,7 @@ Verificações: `npm run lint` e `npm run build`
 
 Capa com perfil público real do GitHub; capítulos e ranking ainda provisórios
 Os cálculos dos repositórios estão preparados, mas ainda não alimentam as telas
-e não há integração com o banco
+O cliente do banco está configurado, mas as telas ainda não consultam o Supabase
 
 A função `getGitHubRepositories` está preparada para a próxima etapa de métricas,
 mas ainda não é chamada pelas telas. Retorna uma lista vazia para perfis sem
@@ -103,6 +103,16 @@ em `.env.local`, usando `.env.example` como referência; nunca use o prefixo
 A consulta atual é direta e sem cache. A geração, persistência e leitura das
 retrospectivas pelo banco serão implementadas nas próximas etapas
 
+As responsabilidades dos arquivos em `lib/` são separadas:
+
+- `github.ts`: busca os dados públicos, incluindo seguidores no perfil
+- `metrics.ts`: calcula os destaques a partir dos dados recebidos
+- `supabase.ts`: cria o cliente do banco no servidor
+- `wrapped.ts`: guarda as operações de persistência das retrospectivas
+
+O grupo `(stories)` mantém o layout do player acima de `[tela]`, compartilhando
+o player entre capítulos sem acrescentar um segmento ao endereço
+
 ## Estrutura do banco
 
 `supabase/schema.sql` prepara a estrutura inicial em um projeto Supabase novo
@@ -134,4 +144,23 @@ variáveis. Nunca adicionar `NEXT_PUBLIC_` à chave secreta
 O cliente não armazena sessão de login; a autenticação com GitHub será uma etapa
 separada. Projeto e tabelas criados; conexão verificada com `getSupabase()` em
 execução no servidor, consultando as duas tabelas com sucesso, ainda vazias
-As operações de gravação serão implementadas e verificadas nas próximas etapas
+As operações de gravação no banco real ainda precisam ser verificadas
+
+`lib/wrapped.ts` prepara `saveWrapped`, que recebe o ano e um objeto com perfil,
+métricas dos repositórios e ritmo. Usa o login em minúsculas e salva por
+`username,year`: cria uma retrospectiva ou atualiza os dados da existente,
+sem enviar `id`, `views` ou `created_at` na atualização e sem alterar reações
+Essa função é usada por `generateWrapped`, ainda sem chamada pelas telas
+Verificações controladas com respostas simuladas cobriram criação e atualização,
+normalização do login, preservação dos campos existentes, entradas inválidas e
+falha de gravação. Nenhuma retrospectiva foi gravada no banco real nesta etapa
+
+`generateWrapped(usuario, year)` busca primeiro o perfil e, quando ele existe,
+busca repositórios e eventos em paralelo com `Promise.all`. Calcula as métricas
+e só então chama `saveWrapped`. Retorna usuário normalizado, ano e dados salvos
+Usuário inválido ou não encontrado retorna `null`; ano inválido e falhas das
+consultas ou da gravação lançam erro, sem salvar uma retrospectiva parcial
+O ano identifica a edição; os repositórios retratam o estado atual e o ritmo
+continua restrito aos últimos 30 dias, independentemente do ano informado
+Verificações simuladas cobriram geração com listas vazias, seguidores, ano
+inválido, usuário ausente, coleta incompleta e falhas de API e banco

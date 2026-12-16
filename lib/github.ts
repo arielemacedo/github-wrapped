@@ -5,6 +5,7 @@ export type GitHubProfile = {
   name: string | null;
   bio: string | null;
   avatar_url: string;
+  followers: number;
 };
 
 export type GitHubRepository = {
@@ -52,6 +53,7 @@ export async function getGitHubProfile(usuario: string): Promise<GitHubProfile |
     name: profile.name,
     bio: profile.bio,
     avatar_url: profile.avatar_url,
+    followers: profile.followers,
   };
 }
 

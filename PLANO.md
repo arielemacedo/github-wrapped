@@ -235,6 +235,18 @@ Requisitos completos em `atividade-github-wrapped.md`
   endereço e chave secreta em variáveis de ambiente; ainda sem uso nas telas
 - Aprendizado sobre conexão: configurei a conexão com o Supabase usando variáveis
   de ambiente e consultei as tabelas pelo servidor
+- Preparado: `saveWrapped` em `lib/wrapped.ts` salva por usuário e ano, preservando
+  visualizações e vínculo com reações ao atualizar; ainda sem chamada pelas telas
+- Preparado: `generateWrapped` reúne busca do perfil, repositórios e eventos,
+  cálculo das métricas e gravação, sem salvar quando alguma consulta falha
+- Aprendizado sobre geração: reuni as funções de busca, cálculo e gravação em um
+  único fluxo, usando `Promise.all` para executar consultas independentes em paralelo
+- Verificação da geração: lint e build passaram; cenários simulados cobriram listas
+  vazias, seguidores, ano inválido, usuário ausente, coleta incompleta e falhas
+  de API e banco; gravação real ainda pendente
+- Revisão de estrutura: rotas em `app`, componentes em `components`, busca,
+  cálculos e persistência separados em `lib`, e script em `supabase/schema.sql`
+  Perfil inclui seguidores, necessários para a tela de números do enunciado
 - Pendente: persistência no Supabase;
   as telas da retrospectiva ainda precisam passar a ler os dados salvos no banco
 
@@ -298,4 +310,5 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Página inicial e layout compartilhado implementados
 - Página de ranking provisória, com navegação por Link
 - Lint e build verificados; servidor local na porta 3001
-- Integrações GitHub e Supabase ainda pendentes
+- Consultas ao GitHub e cálculos implementados; conexão ao Supabase verificada
+- Gravação das retrospectivas preparada; integração com as telas ainda pendente
