@@ -112,6 +112,12 @@ As responsabilidades dos arquivos em `lib/` são separadas:
 - `supabase.ts`: cria o cliente do banco no servidor
 - `wrapped.ts`: guarda as operações de persistência das retrospectivas
 
+A Home mostra os mais vistos com a mesma consulta `getMostViewed` e o componente
+`RankingList` do ranking, dentro de Suspense. O formulário permanece disponível
+durante a consulta; falhas na lista exibem mensagem sem substituir o formulário
+O link para o ranking completo continua disponível e o último atalho de exemplo
+foi removido. Dados reais, links e formulário conferidos no navegador
+
 As funções públicas de consulta em `github.ts` e `getWrapped` usam `use cache`,
 `cacheLife("minutes")` e `cacheTag`. GitHub usa `github-{usuario}` e a leitura
 do banco usa `wrapped-{usuario}`, ambas com usuário em minúsculas nas tags

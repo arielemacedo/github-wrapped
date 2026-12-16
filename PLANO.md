@@ -408,6 +408,10 @@ Requisitos completos em `atividade-github-wrapped.md`
 
 ## Progresso
 
+- Home com formulário e lista real dos mais vistos, reutilizando consulta e
+  componente do ranking, com Suspense e mensagem para falha de consulta
+- Aprendizado sobre Home: reutilizei a consulta e o componente do ranking para
+  mostrar os mais vistos na Home
 - Base Next.js 16.5.1 com TypeScript, Tailwind CSS e App Router
 - Página inicial e layout compartilhado implementados
 - Ranking com mais vistos e mais reagidos reais, cache e duas listas independentes
