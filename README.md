@@ -164,3 +164,11 @@ O ano identifica a edição; os repositórios retratam o estado atual e o ritmo
 continua restrito aos últimos 30 dias, independentemente do ano informado
 Verificações simuladas cobriram geração com listas vazias, seguidores, ano
 inválido, usuário ausente, coleta incompleta e falhas de API e banco
+
+`getWrapped(usuario, year)` consulta a retrospectiva salva por usuário em
+minúsculas e ano, sem buscar dados no GitHub nem recalcular métricas
+Retorna o registro com seus dados, contador e datas, ou `null` se estiver ausente
+Nome inválido retorna `null`; ano inválido ou falha no banco lança erro
+Usa `maybeSingle`, pois a combinação de usuário e ano é única no banco
+Ainda não é chamada pelas telas. Lint, build e cenários simulados de registro
+encontrado, ausência, filtros, validação e falha de consulta passaram

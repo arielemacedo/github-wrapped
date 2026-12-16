@@ -247,7 +247,14 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Revisão de estrutura: rotas em `app`, componentes em `components`, busca,
   cálculos e persistência separados em `lib`, e script em `supabase/schema.sql`
   Perfil inclui seguidores, necessários para a tela de números do enunciado
-- Pendente: persistência no Supabase;
+- Preparado: `getWrapped` consulta a retrospectiva salva por usuário e ano,
+  retornando o registro ou `null` quando ausente; falhas no banco lançam erro
+- Aprendizado sobre leitura: entendi que as telas leem do banco o resultado já
+  calculado ao gerar a retrospectiva, evitando novas consultas ao GitHub a cada
+  visita ou troca de capítulo. O botão Atualizar buscará e salvará novos dados
+- Verificação da leitura: lint e build passaram; cenários simulados cobriram
+  registro encontrado, ausência, filtros por usuário e ano, validação e falha do banco
+- Pendente: integrar e verificar geração e leitura no Supabase real;
   as telas da retrospectiva ainda precisam passar a ler os dados salvos no banco
 
 ## 8. Sistema de cache
