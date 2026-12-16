@@ -3,6 +3,7 @@
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { generateWrapped } from "./wrapped";
+import { WRAPPED_YEAR } from "./config";
 
 export type GenerateWrappedState = {
   message: string;
@@ -25,7 +26,7 @@ export async function gerarWrapped(
 
   let wrapped;
   try {
-    wrapped = await generateWrapped(usuario, 2026);
+    wrapped = await generateWrapped(usuario, WRAPPED_YEAR);
   } catch {
     return {
       message: "Não foi possível gerar a retrospectiva agora. Tente novamente",

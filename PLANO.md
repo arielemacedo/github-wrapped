@@ -275,7 +275,13 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Verificação: lint e build passaram; nome inválido, espera e geração real
   testados no navegador, com registro conferido no Supabase; cenários simulados
   cobriram erros e ordem de invalidação e redirecionamento
-- Pendente: ligar capa e capítulos à leitura salva; aplicar as tags nas consultas
+- Implementado: capa lê perfil e ano salvos com `getWrapped`, com link Começar
+  e mensagem para retrospectiva ausente; capa e ausência verificadas no navegador
+- Aprendizado sobre capa: aprendi a exibir na capa os dados salvos no banco,
+  evitando uma nova consulta ao GitHub
+- Implementado: ano da edição centralizado em `WRAPPED_YEAR`, em `lib/config.ts`,
+  usado na Home, na geração e na consulta da capa
+- Pendente: ligar capítulos à leitura salva; aplicar as tags nas consultas
   durante a etapa de cache; implementar reações e atualização
 - gerarWrapped: validar usuário, buscar dados, calcular, salvar e redirecionar.
 - reagir: validar fogo/palmas/uau, persistir com useActionState e pending.
@@ -317,6 +323,7 @@ Requisitos completos em `atividade-github-wrapped.md`
 ## Configurações do projeto
 
 - Player: 7 segundos por tela
+- Edição da retrospectiva: `WRAPPED_YEAR` em `lib/config.ts` (2026)
 - Vídeo: até 10 minutos
 - Ritmo: fuso de Brasília (`America/Sao_Paulo`), informado na interface
 - Bônus: login GitHub via Supabase Auth, área Meus Wrappeds e proteção com `proxy.ts`

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { GenerateWrappedForm } from "@/components/generate-wrapped-form";
+import { WRAPPED_YEAR } from "@/lib/config";
 
 export default function Home() {
   return (
     <main className="p-8">
       <h1 className="text-3xl font-bold">Minha retrospectiva do GitHub</h1>
-      <p className="mt-4">Gere sua retrospectiva de 2026 com os dados públicos do GitHub</p>
+      <p className="mt-4">Gere sua retrospectiva de {WRAPPED_YEAR} com os dados públicos do GitHub</p>
       <GenerateWrappedForm />
       <Link href="/ranking" className="mt-6 inline-block underline">
         Ver ranking →

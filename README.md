@@ -24,7 +24,8 @@ Verificações: `npm run lint` e `npm run build`
 - `app/(site)/page.tsx`: página inicial, em `/`
 - `app/(site)/ranking/page.tsx`: ranking em `/ranking`, com dois Suspense
   independentes para as listas; consultas e streaming real pendentes do banco
-- `app/(site)/[usuario]/page.tsx`: capa com perfil público do GitHub buscado no servidor
+- `app/(site)/[usuario]/page.tsx`: capa com perfil e ano da retrospectiva salva,
+  consultada no Supabase pelo servidor
 - `lib/github.ts`: consulta ao perfil, aos repositórios e aos eventos públicos; módulo restrito
   ao servidor com `server-only`. Repositórios são buscados em páginas de até 100,
   até o cabeçalho Link deixar de informar uma próxima página
@@ -62,10 +63,10 @@ Verificações: `npm run lint` e `npm run build`
 
 ## Estado atual
 
-Capa com perfil público real do GitHub; capítulos e ranking ainda provisórios
+Capa com perfil e ano salvos no Supabase; capítulos e ranking ainda provisórios
 Formulário da Home gera e salva a retrospectiva de 2026 antes de abrir a capa
 Os cálculos dos repositórios estão preparados, mas ainda não alimentam as telas
-O cliente do banco está configurado, mas as telas ainda não consultam o Supabase
+A capa já consulta o Supabase; os capítulos ainda não exibem as métricas salvas
 
 A função `getGitHubRepositories` está preparada para a próxima etapa de métricas,
 mas ainda não é chamada pelas telas. Retorna uma lista vazia para perfis sem
@@ -188,4 +189,13 @@ Verificados no navegador: nome inválido, estado pendente e geração real com
 redirecionamento; registro conferido no Supabase com perfil, métricas e ritmo
 Cenários simulados cobriram validação, ausência de usuário, falha de geração,
 remoção de espaços e invalidação antes do redirecionamento. Lint e build passaram
-A capa ainda busca o perfil diretamente no GitHub e os capítulos são provisórios
+A capa usa `getWrapped(usuario, WRAPPED_YEAR)` e exibe os dados salvos, sem consultar o
+GitHub novamente. Se não houver retrospectiva salva, orienta a gerá-la na Home
+Falhas na leitura usam o `error.tsx` com Tentar de novo
+Verificados no navegador: capa de retrospectiva salva e mensagem para ausência
+Os capítulos ainda são provisórios
+
+O ano da edição fica em `WRAPPED_YEAR`, em `lib/config.ts`, compartilhado pela
+Home, pela action de geração e pela consulta da capa. A capa exibe o ano do
+registro retornado pelo banco. A constante identifica a edição, sem filtrar
+os dados do GitHub para representar exclusivamente atividade daquele ano
