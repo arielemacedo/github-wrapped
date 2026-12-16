@@ -193,7 +193,11 @@ A capa usa `getWrapped(usuario, WRAPPED_YEAR)` e exibe os dados salvos, sem cons
 GitHub novamente. Se não houver retrospectiva salva, orienta a gerá-la na Home
 Falhas na leitura usam o `error.tsx` com Tentar de novo
 Verificados no navegador: capa de retrospectiva salva e mensagem para ausência
-Os capítulos ainda são provisórios
+O capítulo Números lê repositórios públicos, seguidores e estrelas salvos no banco,
+com formatação `pt-BR` e aviso de que são dados no momento da geração
+Os demais capítulos ainda são provisórios
+Verificados no navegador: números de uma retrospectiva salva e conteúdo ausente
+O player aguarda quando a tela de conteúdo não encontrado está aberta
 
 O ano da edição fica em `WRAPPED_YEAR`, em `lib/config.ts`, compartilhado pela
 Home, pela action de geração e pela consulta da capa. A capa exibe o ano do

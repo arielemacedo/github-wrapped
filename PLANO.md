@@ -282,6 +282,11 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Implementado: ano da edição centralizado em `WRAPPED_YEAR`, em `lib/config.ts`,
   usado na Home, na geração e na consulta da capa
 - Pendente: ligar capítulos à leitura salva; aplicar as tags nas consultas
+- Implementado: capítulo Números consulta a edição configurada e exibe
+  repositórios, seguidores e estrelas salvos; demais capítulos ainda provisórios
+  O player aguarda em conteúdo não encontrado, usando o bloqueio de erro existente
+- Aprendizado sobre números: aprendi a usar as métricas salvas no banco para
+  preencher o capítulo Números
   durante a etapa de cache; implementar reações e atualização
 - gerarWrapped: validar usuário, buscar dados, calcular, salvar e redirecionar.
 - reagir: validar fogo/palmas/uau, persistir com useActionState e pending.
