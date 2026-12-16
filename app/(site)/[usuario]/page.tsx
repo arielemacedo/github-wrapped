@@ -37,10 +37,10 @@ export default async function UserPage({ params }: {
       <p className="cover-description">Seu GitHub em cinco capítulos</p>
       <div className="story-actions">
         <Link href={`${base}/numeros`} className="primary-button">
-          Começar retrospectiva ↗
+          Começar retrospectiva →
         </Link>
         <Link href={`${base}/compartilhar`} className="text-link">
-          Compartilhar ↗
+          Compartilhar →
         </Link>
       </div>
       </div>

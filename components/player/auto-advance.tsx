@@ -13,6 +13,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
   const [paused, setPaused] = useState(false);
   const [progress, setProgress] = useState({ path: "", percent: 0 });
   const playerRef = useRef<HTMLDivElement>(null);
+  const touchHeld = useRef(false);
   const clock = useRef({ path: "", elapsed: 0 });
   const base = `/${encodeURIComponent(usuario)}`;
   const index = chapters.findIndex((chapter) => pathname === `${base}/${chapter}`);
@@ -32,7 +33,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
       const now = performance.now();
       const delta = now - lastTick;
       lastTick = now;
-      if (document.hidden || document.querySelector("dialog[open], [data-story-loading], [data-story-error]")) return;
+      if (touchHeld.current || document.hidden || document.querySelector("dialog[open], [data-story-loading], [data-story-error]")) return;
 
       clock.current.elapsed += delta;
       setProgress({ path: pathname, percent: Math.min(100, clock.current.elapsed / DURATION * 100) });
@@ -80,7 +81,10 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
     const blocked = () => Boolean(document.querySelector(
       "dialog[open], [data-story-loading], [data-story-error]",
     ));
-    const cancelGesture = () => { gesture = null; };
+    const cancelGesture = () => {
+      gesture = null;
+      touchHeld.current = false;
+    };
 
     function onTouchStart(event: TouchEvent) {
       cancelGesture();
@@ -90,6 +94,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
         "input, textarea, select, button, a, [contenteditable]:not([contenteditable='false']), [role='slider']",
       )) return;
       const touch = event.touches[0];
+      touchHeld.current = true;
       gesture = { identifier: touch.identifier, x: touch.clientX, y: touch.clientY, startedAt: performance.now(), moved: false };
     }
 
@@ -99,6 +104,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
       const touch = event.touches[0];
       if (Math.hypot(touch.clientX - gesture.x, touch.clientY - gesture.y) > 10) {
         gesture.moved = true;
+        touchHeld.current = false;
       }
     }
 
@@ -116,6 +122,8 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
       const deltaY = touch.clientY - start.y;
       const tap = !start.moved && Math.hypot(deltaX, deltaY) <= 10
         && performance.now() - start.startedAt <= 350;
+      const held = performance.now() - start.startedAt > 350;
+      if (held && !start.moved) return;
       const swipe = Math.abs(deltaX) >= 50 && Math.abs(deltaX) > Math.abs(deltaY);
       if (!tap && !swipe) return;
       const bounds = player!.getBoundingClientRect();
@@ -130,7 +138,12 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
     player.addEventListener("touchend", onTouchEnd as EventListener, { passive: true });
     window.addEventListener("touchstart", onAdditionalTouch, { passive: true });
     window.addEventListener("touchcancel", cancelGesture, { passive: true });
+    window.addEventListener("blur", cancelGesture);
+    document.addEventListener("visibilitychange", cancelGesture);
     return () => {
+      cancelGesture();
+      window.removeEventListener("blur", cancelGesture);
+      document.removeEventListener("visibilitychange", cancelGesture);
       player.removeEventListener("touchstart", onTouchStart as EventListener);
       player.removeEventListener("touchmove", onTouchMove as EventListener);
       player.removeEventListener("touchend", onTouchEnd as EventListener);
