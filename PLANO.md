@@ -281,13 +281,20 @@ Requisitos completos em `atividade-github-wrapped.md`
   evitando uma nova consulta ao GitHub
 - Implementado: ano da edição centralizado em `WRAPPED_YEAR`, em `lib/config.ts`,
   usado na Home, na geração e na consulta da capa
-- Pendente: ligar capítulos à leitura salva; aplicar as tags nas consultas
+- Pendente: ligar demais capítulos à leitura salva; aplicar as tags nas consultas
+  durante a etapa de cache; implementar reações e atualização
 - Implementado: capítulo Números consulta a edição configurada e exibe
   repositórios, seguidores e estrelas salvos; demais capítulos ainda provisórios
   O player aguarda em conteúdo não encontrado, usando o bloqueio de erro existente
 - Aprendizado sobre números: aprendi a usar as métricas salvas no banco para
   preencher o capítulo Números
-  durante a etapa de cache; implementar reações e atualização
+- Implementado: capítulo Linguagens exibe o ranking salvo, com quantidade de
+  repositórios por linguagem principal e mensagem para lista vazia
+- Aprendizado sobre linguagens: usei `.map()` para exibir o ranking de linguagens
+  salvo no banco e tratei o caso de lista vazia
+- Verificação das linguagens: lista real conferida no navegador; cenários
+  controlados cobriram lista vazia, singular/plural e retrospectiva ausente
+  Lint e build passaram
 - gerarWrapped: validar usuário, buscar dados, calcular, salvar e redirecionar.
 - reagir: validar fogo/palmas/uau, persistir com useActionState e pending.
 - Atualizar: consultar GitHub novamente e regravar sem apagar reações/views.

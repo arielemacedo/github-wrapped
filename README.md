@@ -195,7 +195,11 @@ Falhas na leitura usam o `error.tsx` com Tentar de novo
 Verificados no navegador: capa de retrospectiva salva e mensagem para ausência
 O capítulo Números lê repositórios públicos, seguidores e estrelas salvos no banco,
 com formatação `pt-BR` e aviso de que são dados no momento da geração
-Os demais capítulos ainda são provisórios
+O capítulo Linguagens exibe `topLanguages` salvo, em lista ordenada, com quantidade
+de repositórios por linguagem principal e mensagem quando a lista está vazia
+Não mede linhas de código ou tempo de uso; os demais capítulos ainda são provisórios
+Linguagens verificadas no navegador; cenários controlados cobriram lista vazia,
+singular/plural e retrospectiva ausente. Lint e build passaram
 Verificados no navegador: números de uma retrospectiva salva e conteúdo ausente
 O player aguarda quando a tela de conteúdo não encontrado está aberta
 
