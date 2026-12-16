@@ -132,8 +132,8 @@ salvar os dados novos e invalida as tags da retrospectiva e do ranking após sal
 Usa o mesmo upsert, preservando id, views, created_at e os vínculos com reações
 Falhas não removem os dados salvos e permitem tentar novamente
 Atualização real conferida no navegador e no banco, com id, views e created_at
-preservados e updated_at renovado. Reações existentes ainda serão verificadas
-quando essa funcionalidade estiver implementada. Cenários controlados cobriram
+preservados e updated_at renovado. Reações existentes também foram preservadas
+em atualização real. Cenários controlados cobriram
 validação, ausência, falhas e ordem das tags; lint e build passaram
 
 O grupo `(stories)` mantém o layout do player acima de `[tela]`, compartilhando
@@ -250,6 +250,24 @@ Não gera arquivo de imagem nem envia mensagens para outras pessoas
 Verificados no navegador: modal, fechamento, página completa e confirmação da
 chamada de cópia. Cenários controlados cobriram URL, cópia e bloqueio da área de
 transferência; lint e build passaram
+
+## Reações
+
+O Resumo inclui `WrappedReactions`, que consulta as contagens no servidor em
+`lib/reactions.ts` e passa os totais ao formulário `ReactionForm`
+Cada botão envia `kind` (fogo, palmas ou uau) para a action `reagir`, que valida
+a entrada, encontra o Wrapped e insere a reação vinculada ao seu id
+Após salvar, invalida `wrapped-{usuario}` e `ranking`; `useActionState` exibe
+mensagens e bloqueia os botões enquanto aguarda a gravação
+As contagens usam consultas exatas por tipo, sem carregar uma lista limitada
+de registros, e têm cache com a mesma tag da retrospectiva
+Cada envio cria uma reação, sem limite por visitante nesta etapa
+
+Verificados no navegador: três tipos, estado pendente, atualização dos totais,
+persistência após reabrir o resumo e preservação ao atualizar a retrospectiva
+Uma reação de cada tipo foi mantida na retrospectiva de `arielemacedo` durante
+a verificação. Cenários controlados cobriram validação, ausência, falhas,
+ordem das tags e contagem acima de mil. Lint e build passaram
 Verificado o destaque real no navegador; cenários controlados cobriram ausência,
 descrição, zero estrelas, singular e link externo. Lint e build passaram
 Linguagens verificadas no navegador; cenários controlados cobriram lista vazia,

@@ -274,8 +274,8 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Verificação da atualização: fluxo real no navegador e banco, preservando id,
   views e created_at e renovando updated_at; cenários controlados verificaram
   entradas, ausência, falhas e ordem de invalidação
-- Pendente: cache das consultas do ranking; verificar preservação de reações
-  existentes quando a funcionalidade de reações estiver implementada
+- Verificada a preservação de reações existentes ao atualizar a retrospectiva
+- Pendente: cache das consultas do ranking
 - use cache, cacheLife e cacheTag nas chamadas GitHub e no ranking.
 - Tags por usuário e para ranking; cache público sem cookies ou headers.
 - Garantir que Atualizar consulte dados novos e invalide dados dependentes.
@@ -284,6 +284,14 @@ Requisitos completos em `atividade-github-wrapped.md`
 
 ## 9. Server Actions
 
+- Implementado: `reagir` valida usuário e tipo, salva a reação vinculada ao
+  Wrapped e invalida as tags após sucesso; formulário do Resumo com
+  `useActionState`, contagens salvas e estado pendente
+- Aprendizado sobre reações: salvei as reações vinculadas à retrospectiva e
+  atualizei as contagens usando uma Server Action e invalidação de cache
+- Verificação das reações: três tipos, espera, totais e preservação ao atualizar
+  conferidos no navegador; cenários controlados cobriram entradas, ausência,
+  falhas, ordem das tags e contagem exata acima de mil; lint e build passaram
 - Implementado: formulário da Home com `useActionState` e estado pendente;
   `gerarWrapped` valida o nome, gera e salva 2026, chama `updateTag` e redireciona
 - Aprendizado sobre formulário: liguei o formulário a uma Server Action para

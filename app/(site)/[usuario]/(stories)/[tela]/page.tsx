@@ -4,6 +4,7 @@ import { chapters } from "@/lib/chapters";
 import { WRAPPED_YEAR } from "@/lib/config";
 import { getWrapped } from "@/lib/wrapped";
 import { WrappedSummary } from "@/components/wrapped-summary";
+import { WrappedReactions } from "@/components/wrapped-reactions";
 
 export default async function StoryPage({ params }: {
   params: Promise<{ usuario: string; tela: string }>;
@@ -104,7 +105,10 @@ export default async function StoryPage({ params }: {
           <p className="mt-2 text-sm">O dia e o período são contados separadamente e podem corresponder a eventos diferentes</p>
         </section>
       ) : (
-        <WrappedSummary wrapped={wrapped} />
+        <>
+          <WrappedSummary wrapped={wrapped} />
+          <WrappedReactions wrappedId={wrapped.id} usuario={wrapped.username} />
+        </>
       )}
       <nav aria-label="Avançar ou voltar nos capítulos" className="mt-6 flex flex-wrap gap-6">
         {previous && (

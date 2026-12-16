@@ -4,6 +4,32 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { generateWrapped, getWrapped } from "./wrapped";
 import { WRAPPED_YEAR } from "./config";
+import { saveReaction } from "./reactions";
+
+export type ReactionState = { message: string };
+
+export async function reagir(_previousState: ReactionState, formData: FormData): Promise<ReactionState> {
+  const value = formData.get("usuario");
+  const usuario = typeof value === "string" ? value.trim().toLowerCase() : "";
+  const kind = formData.get("kind");
+
+  if (!/^[a-zA-Z0-9-]{1,39}$/.test(usuario) ||
+      (kind !== "fogo" && kind !== "palmas" && kind !== "uau")) {
+    return { message: "Usuário ou reação inválidos" };
+  }
+
+  try {
+    const wrapped = await getWrapped(usuario, WRAPPED_YEAR);
+    if (!wrapped) return { message: "Retrospectiva não encontrada" };
+    await saveReaction(wrapped.id, kind);
+  } catch {
+    return { message: "Não foi possível registrar a reação. Tente novamente" };
+  }
+
+  updateTag(`wrapped-${usuario}`);
+  updateTag("ranking");
+  return { message: "Reação registrada" };
+}
 
 export type GenerateWrappedState = {
   message: string;
