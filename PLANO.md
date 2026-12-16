@@ -259,6 +259,16 @@ Requisitos completos em `atividade-github-wrapped.md`
 
 ## 8. Sistema de cache
 
+- Implementado: consultas GitHub e `getWrapped` com `use cache`,
+  `cacheLife("minutes")` e tags `github-{usuario}` e `wrapped-{usuario}`
+- A geração já invalida a tag da retrospectiva e `ranking` após salvar
+- Aprendizado sobre cache: entendi que invalidar descarta a cópia temporária
+  desatualizada, sem apagar os dados do banco. Depois de salvar, `updateTag`
+  faz a próxima leitura buscar o resultado atualizado em vez de reutilizar o antigo
+- Verificação: lint e build passaram; duas leituras HTTP da capa reutilizaram
+  a consulta ao banco, conferida com instrumentação temporária depois removida
+- Pendente: cache das consultas do ranking e invalidação forçada do GitHub
+  pelo botão Atualizar; verificar esses fluxos quando implementados
 - use cache, cacheLife e cacheTag nas chamadas GitHub e no ranking.
 - Tags por usuário e para ranking; cache público sem cookies ou headers.
 - Garantir que Atualizar consulte dados novos e invalide dados dependentes.

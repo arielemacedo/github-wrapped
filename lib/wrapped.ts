@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 
 import {
   getGitHubProfile,
@@ -31,11 +32,16 @@ export type WrappedRecord = {
 };
 
 export async function getWrapped(usuario: string, year: number): Promise<WrappedRecord | null> {
+  "use cache";
+
   if (!/^[a-zA-Z0-9-]{1,39}$/.test(usuario)) return null;
 
   if (!Number.isInteger(year) || year < 1 || year > 9999) {
     throw new Error("Ano inválido");
   }
+
+  cacheLife("minutes");
+  cacheTag(`wrapped-${usuario.toLowerCase()}`);
 
   const { data, error } = await getSupabase()
     .from("wrapped")

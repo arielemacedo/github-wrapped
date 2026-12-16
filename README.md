@@ -102,8 +102,8 @@ A consulta ao perfil funciona sem token. Opcionalmente, configure `GITHUB_TOKEN`
 em `.env.local`, usando `.env.example` como referência; nunca use o prefixo
 `NEXT_PUBLIC_` nesse segredo. O arquivo `.env.local` fica fora do Git
 
-A consulta atual é direta e sem cache. A geração, persistência e leitura das
-retrospectivas pelo banco serão implementadas nas próximas etapas
+As consultas ao GitHub e a leitura das retrospectivas usam cache por usuário
+A geração salva o resultado no Supabase, de onde capa e capítulos leem os dados
 
 As responsabilidades dos arquivos em `lib/` são separadas:
 
@@ -111,6 +111,20 @@ As responsabilidades dos arquivos em `lib/` são separadas:
 - `metrics.ts`: calcula os destaques a partir dos dados recebidos
 - `supabase.ts`: cria o cliente do banco no servidor
 - `wrapped.ts`: guarda as operações de persistência das retrospectivas
+
+As funções públicas de consulta em `github.ts` e `getWrapped` usam `use cache`,
+`cacheLife("minutes")` e `cacheTag`. GitHub usa `github-{usuario}` e a leitura
+do banco usa `wrapped-{usuario}`, ambas com usuário em minúsculas nas tags
+O perfil `minutes` revalida no servidor após um minuto e expira após uma hora;
+revalidação pode servir dados anteriores enquanto busca novos em segundo plano
+O `no-store` do fetch interno evita outra camada de cache HTTP: o resultado da
+função, incluindo paginação completa, é o que o Next reutiliza
+Após salvar, a action invalida `wrapped-{usuario}` e `ranking` antes de redirecionar
+Não há cache em funções de gravação. Cache do ranking e invalidação forçada do
+GitHub pelo botão Atualizar serão integrados nas respectivas etapas
+Verificação local com instrumentação temporária: duas requisições HTTP 200 à
+capa executaram uma única consulta ao banco; mensagens reproduzidas pelo cache
+foram distinguidas da execução real. Instrumentação removida após o teste
 
 O grupo `(stories)` mantém o layout do player acima de `[tela]`, compartilhando
 o player entre capítulos sem acrescentar um segmento ao endereço

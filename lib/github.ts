@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 
 export type GitHubProfile = {
   login: string;
@@ -43,7 +44,11 @@ async function requestGitHub(path: string): Promise<Response | null> {
 }
 
 export async function getGitHubProfile(usuario: string): Promise<GitHubProfile | null> {
+  "use cache";
+
   if (!/^[a-zA-Z0-9-]{1,39}$/.test(usuario)) return null;
+  cacheLife("minutes");
+  cacheTag(`github-${usuario.toLowerCase()}`);
   const response = await requestGitHub(`/users/${encodeURIComponent(usuario)}`);
   if (!response) return null;
 
@@ -58,7 +63,11 @@ export async function getGitHubProfile(usuario: string): Promise<GitHubProfile |
 }
 
 export async function getGitHubRepositories(usuario: string): Promise<GitHubRepository[] | null> {
+  "use cache";
+
   if (!/^[a-zA-Z0-9-]{1,39}$/.test(usuario)) return null;
+  cacheLife("minutes");
+  cacheTag(`github-${usuario.toLowerCase()}`);
   const repositories: GitHubRepository[] = [];
   let page = 1;
 
@@ -87,7 +96,11 @@ export async function getGitHubRepositories(usuario: string): Promise<GitHubRepo
 }
 
 export async function getGitHubPublicEvents(usuario: string): Promise<GitHubEvent[] | null> {
+  "use cache";
+
   if (!/^[a-zA-Z0-9-]{1,39}$/.test(usuario)) return null;
+  cacheLife("minutes");
+  cacheTag(`github-${usuario.toLowerCase()}`);
   const events: GitHubEvent[] = [];
 
   // A API limita a linha do tempo aos últimos 30 dias e até 300 eventos.
