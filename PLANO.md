@@ -123,6 +123,15 @@ Requisitos completos em [`atividade-github-wrapped.md`](atividade-github-wrapped
 
 ---
 
+## Adicionais de experiência
+
+- Navegação por toque: tocar à direita avança e à esquerda retorna, respeitando botões, links e limites dos capítulos
+- Navegação por deslize horizontal, com cancelamento em gestos com dois dedos ou interrompidos
+- Segurar a tela pausa o progresso; soltar retoma, preservando a pausa manual e sem trocar o capítulo após um toque prolongado
+- Compartilhamento em imagem PNG, com prévia, download e envio pelo menu do aparelho quando compatível
+
+> **Aprendizado:** aprendi a diferenciar toque, deslize e toque prolongado para controlar a navegação e a pausa sem interferir nos botões. Usei Canvas, uma área de desenho do HTML controlada por JavaScript, para montar o card e gerar uma imagem PNG. Também entendi que compartilhar arquivos pelo menu do aparelho depende da compatibilidade do navegador, por isso mantive a opção de baixar a imagem
+
 ## Configurações do projeto
 
 - **Player:** 7 segundos por tela
