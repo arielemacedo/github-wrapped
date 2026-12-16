@@ -267,6 +267,16 @@ Requisitos completos em `atividade-github-wrapped.md`
 
 ## 9. Server Actions
 
+- Implementado: formulário da Home com `useActionState` e estado pendente;
+  `gerarWrapped` valida o nome, gera e salva 2026, chama `updateTag` e redireciona
+- Aprendizado sobre formulário: liguei o formulário a uma Server Action para
+  validar, gerar e salvar a retrospectiva no servidor, mostrando o estado de
+  espera com `useActionState`
+- Verificação: lint e build passaram; nome inválido, espera e geração real
+  testados no navegador, com registro conferido no Supabase; cenários simulados
+  cobriram erros e ordem de invalidação e redirecionamento
+- Pendente: ligar capa e capítulos à leitura salva; aplicar as tags nas consultas
+  durante a etapa de cache; implementar reações e atualização
 - gerarWrapped: validar usuário, buscar dados, calcular, salvar e redirecionar.
 - reagir: validar fogo/palmas/uau, persistir com useActionState e pending.
 - Atualizar: consultar GitHub novamente e regravar sem apagar reações/views.

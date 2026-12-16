@@ -63,6 +63,7 @@ Verificações: `npm run lint` e `npm run build`
 ## Estado atual
 
 Capa com perfil público real do GitHub; capítulos e ranking ainda provisórios
+Formulário da Home gera e salva a retrospectiva de 2026 antes de abrir a capa
 Os cálculos dos repositórios estão preparados, mas ainda não alimentam as telas
 O cliente do banco está configurado, mas as telas ainda não consultam o Supabase
 
@@ -143,14 +144,14 @@ Usar `.env.example` como referência, sem substituir valores existentes de outra
 variáveis. Nunca adicionar `NEXT_PUBLIC_` à chave secreta
 O cliente não armazena sessão de login; a autenticação com GitHub será uma etapa
 separada. Projeto e tabelas criados; conexão verificada com `getSupabase()` em
-execução no servidor, consultando as duas tabelas com sucesso, ainda vazias
-As operações de gravação no banco real ainda precisam ser verificadas
+execução no servidor, consultando as duas tabelas com sucesso
+Geração real pelo formulário verificada com a retrospectiva de `arielemacedo`
 
 `lib/wrapped.ts` prepara `saveWrapped`, que recebe o ano e um objeto com perfil,
 métricas dos repositórios e ritmo. Usa o login em minúsculas e salva por
 `username,year`: cria uma retrospectiva ou atualiza os dados da existente,
 sem enviar `id`, `views` ou `created_at` na atualização e sem alterar reações
-Essa função é usada por `generateWrapped`, ainda sem chamada pelas telas
+Essa função é usada por `generateWrapped`, chamado pela action do formulário
 Verificações controladas com respostas simuladas cobriram criação e atualização,
 normalização do login, preservação dos campos existentes, entradas inválidas e
 falha de gravação. Nenhuma retrospectiva foi gravada no banco real nesta etapa
@@ -172,3 +173,19 @@ Nome inválido retorna `null`; ano inválido ou falha no banco lança erro
 Usa `maybeSingle`, pois a combinação de usuário e ano é única no banco
 Ainda não é chamada pelas telas. Lint, build e cenários simulados de registro
 encontrado, ausência, filtros, validação e falha de consulta passaram
+
+## Formulário de geração
+
+- `components/generate-wrapped-form.tsx`: formulário com `useActionState`,
+  mensagens e botão desativado durante a geração
+- `lib/actions.ts`: Server Action `gerarWrapped`, valida o usuário no servidor,
+  gera e salva a edição de 2026 e redireciona para a capa após o sucesso
+- A action chama `updateTag` para `wrapped-{usuario}` e `ranking` após salvar;
+  as consultas com essas tags serão implementadas na etapa de cache
+- Falhas de geração retornam uma mensagem segura e permitem tentar novamente
+
+Verificados no navegador: nome inválido, estado pendente e geração real com
+redirecionamento; registro conferido no Supabase com perfil, métricas e ritmo
+Cenários simulados cobriram validação, ausência de usuário, falha de geração,
+remoção de espaços e invalidação antes do redirecionamento. Lint e build passaram
+A capa ainda busca o perfil diretamente no GitHub e os capítulos são provisórios
