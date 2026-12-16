@@ -102,3 +102,19 @@ em `.env.local`, usando `.env.example` como referência; nunca use o prefixo
 
 A consulta atual é direta e sem cache. A geração, persistência e leitura das
 retrospectivas pelo banco serão implementadas nas próximas etapas
+
+## Estrutura do banco
+
+`supabase/schema.sql` prepara a estrutura inicial em um projeto Supabase novo
+O script ainda não foi executado em um banco
+
+- `wrapped`: uma retrospectiva por usuário e ano, com métricas em `data` (JSON),
+  contador de visualizações e datas de criação e atualização
+- `reactions`: reações fogo, palmas e uau, vinculadas a uma retrospectiva
+- `increment_views`: soma uma visualização diretamente no banco, preservando
+  incrementos simultâneos
+
+As tabelas permitem leitura pública com RLS; as escritas e o incremento ficam
+restritos ao papel `service_role`, que será usado somente no servidor
+O campo `updated_at` deverá ser atualizado pela aplicação ao regravar os dados
+O script não configura autenticação nem conecta a aplicação ao Supabase
