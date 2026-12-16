@@ -30,7 +30,7 @@ export function ShareLinkForm({ path }: { path: string }) {
   }
 
   return (
-    <form onSubmit={copyLink} className="mt-6 space-y-3">
+    <form onSubmit={copyLink} className="share-form">
       <label htmlFor="share-link" className="block font-medium">Link da retrospectiva</label>
       <input
         ref={input}
@@ -39,9 +39,9 @@ export function ShareLinkForm({ path }: { path: string }) {
         readOnly
         defaultValue={path}
         onFocus={(event) => event.currentTarget.select()}
-        className="block w-full rounded border p-3"
+        className="share-input"
       />
-      <button type="submit" disabled={pending} className="rounded bg-purple-900 px-4 py-3 text-white disabled:opacity-60">
+      <button type="submit" disabled={pending} className="primary-button">
         {pending ? "Copiando…" : "Copiar link"}
       </button>
       <p role="status" aria-live="polite">{message}</p>

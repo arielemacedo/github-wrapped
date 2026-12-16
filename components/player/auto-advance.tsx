@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { chapters } from "@/lib/chapters";
+import Link from "next/link";
 
 const DURATION = 7_000;
 
@@ -73,27 +74,26 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
 
   if (index < 0) return null;
   return (
-    <div className="mt-4">
-      <div className="flex gap-2" aria-label="Progresso da retrospectiva">
+    <div className="story-player">
+      <div className="player-toolbar">
+        <Link href={base} className="text-link">← Capa</Link>
+        <p>{!next ? "Último capítulo — você chegou ao resumo" : paused ? "Avanço automático pausado · use ← e →" : "7 segundos por tela · use ← e →"}</p>
+        {next && <button type="button" className="player-pause" aria-pressed={paused}
+          onClick={() => setPaused((value) => !value)}>{paused ? "Continuar ▶" : "Pausar Ⅱ"}</button>}
+      </div>
+      <nav className="player-progress" aria-label="Capítulos da retrospectiva">
         {chapters.map((chapter, chapterIndex) => (
-          <progress key={chapter} max={100}
+          <Link key={chapter} href={`${base}/${chapter}`} scroll={false}
+            aria-label={`${chapterIndex + 1}. ${chapter}`}
+            aria-current={chapterIndex === index ? "step" : undefined}>
+          <progress max={100}
             value={chapterIndex < index || !next ? 100 : chapterIndex === index ? currentPercent : 0}
             aria-label={`Progresso do capítulo ${chapter}`}
-            className="h-2 min-w-0 flex-1 accent-purple-500" />
+            className="player-bar" />
+          <span className="player-step-label">{["Números", "Linguagens", "Destaque", "Ritmo", "Resumo"][chapterIndex]}</span>
+          </Link>
         ))}
-      </div>
-      <p className="mt-2 text-sm">Use ← e → para voltar ou avançar entre os capítulos</p>
-      {!next ? (
-        <p className="mt-4">Último capítulo — você chegou ao resumo</p>
-      ) : (
-        <div className="mt-4 flex flex-wrap items-center gap-4">
-          <p>{paused ? "Avanço automático pausado" : "Avanço automático a cada 7 segundos"}</p>
-          <button type="button" className="cursor-pointer underline" aria-pressed={paused}
-            onClick={() => setPaused((value) => !value)}>
-            {paused ? "Continuar" : "Pausar"}
-          </button>
-        </div>
-      )}
+      </nav>
     </div>
   );
 }

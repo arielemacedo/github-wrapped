@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function UserError({ retry }: { error: unknown; retry: () => void }) {
   return (
-    <main className="p-8">
+    <main className="route-page state-page">
       <h1 className="text-3xl font-bold">Não foi possível carregar a retrospectiva</h1>
       <p className="mt-4" role="alert">Pode ser uma falha temporária ao consultar os dados salvos. Aguarde um pouco e tente novamente.</p>
       <div className="mt-6 flex flex-wrap gap-6">

@@ -8,7 +8,7 @@ export function ReactionForm({ usuario, counts }: { usuario: string; counts: Rea
   const [state, formAction, pending] = useActionState(reagir, { message: "" });
 
   return (
-    <form action={formAction} className="mt-6 space-y-3" aria-busy={pending}>
+    <form action={formAction} className="reaction-form" aria-busy={pending}>
       <input type="hidden" name="usuario" value={usuario} />
       <fieldset disabled={pending}>
         <legend className="font-bold">Reaja à retrospectiva</legend>

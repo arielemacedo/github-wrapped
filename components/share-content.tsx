@@ -11,13 +11,14 @@ export async function ShareContent({ usuario }: { usuario: string }) {
   const path = `/${encodeURIComponent(wrapped.username)}`;
 
   return (
-    <>
-      <h1 id="share-title" className="text-3xl font-bold">Compartilhar retrospectiva de {usuario}</h1>
+    <div className="share-content">
+      <p className="eyebrow">GitHub Wrapped · {wrapped.year}</p>
+      <h1 id="share-title">Compartilhar retrospectiva</h1>
       <WrappedSummary wrapped={wrapped} titleId="share-summary-title" />
       <ShareLinkForm path={path} />
-      <Link href={path} className="mt-6 inline-block underline">
+      <Link href={path} className="back-link">
         ← Voltar à capa
       </Link>
-    </>
+    </div>
   );
 }

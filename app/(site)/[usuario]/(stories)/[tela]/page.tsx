@@ -10,99 +10,71 @@ export default async function StoryPage({ params }: {
   params: Promise<{ usuario: string; tela: string }>;
 }) {
   const { usuario, tela } = await params;
-  const base = `/${encodeURIComponent(usuario)}`;
   const currentIndex = chapters.indexOf(tela);
   if (currentIndex === -1) notFound();
-
   const wrapped = await getWrapped(usuario, WRAPPED_YEAR);
   if (!wrapped) notFound();
-  const featuredRepository = wrapped?.data.repositories.featuredRepository;
-  const rhythm = wrapped?.data.rhythm;
-
-  const previous = currentIndex > 0 ? chapters[currentIndex - 1] : undefined;
+  const { profile, repositories, rhythm } = wrapped.data;
+  const featured = repositories.featuredRepository;
+  const base = `/${encodeURIComponent(wrapped.username)}`;
+  const previous = chapters[currentIndex - 1];
   const next = chapters[currentIndex + 1];
+  const titles: Record<string, string> = {
+    numeros: "Seu GitHub em números", linguagens: "As linguagens que você usa",
+    destaque: "Um projeto em destaque", ritmo: "Seu ritmo de atividade", resumo: "Sua retrospectiva",
+  };
 
   return (
-    <main className="p-8">
-      <h1 className="text-3xl font-bold">Retrospectiva de {usuario}</h1>
-      <p className="mt-4">Capítulo: {tela}</p>
-      {tela === "numeros" && wrapped ? (
-        <section className="mt-6" aria-labelledby="numbers-title">
-          <h2 id="numbers-title" className="text-2xl font-bold">Números · {wrapped.year}</h2>
-          <dl className="mt-4 flex flex-wrap gap-8">
-            <div>
-              <dt>Repositórios públicos</dt>
-              <dd className="text-3xl font-bold">{wrapped.data.repositories.publicRepositories.toLocaleString("pt-BR")}</dd>
-            </div>
-            <div>
-              <dt>Seguidores</dt>
-              <dd className="text-3xl font-bold">{wrapped.data.profile.followers.toLocaleString("pt-BR")}</dd>
-            </div>
-            <div>
-              <dt>Estrelas recebidas</dt>
-              <dd className="text-3xl font-bold">{wrapped.data.repositories.totalStars.toLocaleString("pt-BR")}</dd>
-            </div>
+    <main className={`story-content story-${tela}`}>
+      <header className="story-heading">
+        <p className="story-context">@{wrapped.username} <span>·</span> {wrapped.year}</p>
+        <h1>{titles[tela]}</h1>
+      </header>
+      {tela === "numeros" ? (
+        <section aria-label="Números da retrospectiva" className="chapter-panel numbers-panel">
+          <dl className="metric-grid">
+            <div><dt>Repositórios públicos</dt><dd>{repositories.publicRepositories.toLocaleString("pt-BR")}</dd></div>
+            <div><dt>Seguidores</dt><dd>{profile.followers.toLocaleString("pt-BR")}</dd></div>
+            <div><dt>Estrelas recebidas</dt><dd>{repositories.totalStars.toLocaleString("pt-BR")}</dd></div>
           </dl>
-          <p className="mt-4 text-sm">Dados públicos no momento da geração, sem filtrar apenas a atividade de {wrapped.year}</p>
+          <p className="panel-caption">Um retrato do seu perfil no momento da geração</p>
         </section>
-      ) : tela === "linguagens" && wrapped ? (
-        <section className="mt-6" aria-labelledby="languages-title">
-          <h2 id="languages-title" className="text-2xl font-bold">Linguagens · {wrapped.year}</h2>
-          <p className="mt-4">Até cinco linguagens, pela quantidade de repositórios em que são a linguagem principal</p>
-          {wrapped.data.repositories.topLanguages.length > 0 ? (
-            <ol className="mt-4 list-inside list-decimal space-y-2">
-              {wrapped.data.repositories.topLanguages.map((language) => (
+      ) : tela === "linguagens" ? (
+        <section aria-label="Ranking de linguagens" className="chapter-panel">
+          <p className="panel-description">As cinco principais, por quantidade de repositórios</p>
+          {repositories.topLanguages.length ? (
+            <ol className="language-list">
+              {repositories.topLanguages.map((language, index) => (
                 <li key={language.name}>
-                  <strong>{language.name}</strong> — {language.repositories.toLocaleString("pt-BR")} {language.repositories === 1 ? "repositório" : "repositórios"}
+                  <div className="language-row"><span className="list-position">{String(index + 1).padStart(2, "0")}</span><strong>{language.name}</strong><span>{language.repositories} {language.repositories === 1 ? "repositório" : "repositórios"}</span></div>
+                  <div className="language-track" aria-hidden="true"><span style={{ width: `${language.repositories / repositories.topLanguages[0].repositories * 100}%` }} /></div>
                 </li>
               ))}
             </ol>
-          ) : (
-            <p className="mt-4">Nenhuma linguagem identificada nos repositórios públicos desta retrospectiva</p>
-          )}
-          <p className="mt-4 text-sm">Dados salvos no momento da geração, sem medir linhas de código ou tempo de uso</p>
+          ) : <p className="empty-copy">Nenhuma linguagem identificada nos repositórios públicos</p>}
         </section>
-      ) : tela === "destaque" && wrapped ? (
-        <section className="mt-6" aria-labelledby="featured-title">
-          <h2 id="featured-title" className="text-2xl font-bold">Repositório destaque · {wrapped.year}</h2>
-          {featuredRepository ? (
-            <div className="mt-4 space-y-3">
-              <h3 className="text-xl font-bold">{featuredRepository.name}</h3>
-              <p>{featuredRepository.description || "Este repositório não possui descrição"}</p>
-              <p>{featuredRepository.stargazers_count.toLocaleString("pt-BR")} {featuredRepository.stargazers_count === 1 ? "estrela recebida" : "estrelas recebidas"}</p>
-              <a href={featuredRepository.html_url} target="_blank" rel="noopener noreferrer" className="inline-block underline">
-                Ver repositório no GitHub (abre em nova aba)
-              </a>
-            </div>
-          ) : (
-            <p className="mt-4">Nenhum repositório público disponível para destacar nesta retrospectiva</p>
-          )}
-          <p className="mt-4 text-sm">Repositório com mais estrelas no momento da geração; em caso de empate, o nome completo em ordem alfabética define o destaque</p>
+      ) : tela === "destaque" ? (
+        <section aria-label="Repositório destaque" className="chapter-panel featured-panel">
+          {featured ? (
+            <>
+              <div className="featured-top"><span>Repositório com mais estrelas</span><span className="star-total">☆ {featured.stargazers_count.toLocaleString("pt-BR")}</span></div>
+              <h2>{featured.name}</h2>
+              <p className="featured-description">{featured.description || "Este repositório não possui descrição"}</p>
+              <a href={featured.html_url} target="_blank" rel="noopener noreferrer" className="secondary-button">Ver no GitHub <span aria-hidden="true">↗</span><span className="sr-only"> (abre em nova aba)</span></a>
+            </>
+          ) : <p className="empty-copy">Nenhum repositório público disponível para destacar</p>}
         </section>
-      ) : tela === "ritmo" && wrapped && rhythm ? (
-        <section className="mt-6" aria-labelledby="rhythm-title">
-          <h2 id="rhythm-title" className="text-2xl font-bold">Ritmo · {wrapped.year}</h2>
+      ) : tela === "ritmo" ? (
+        <section aria-label="Ritmo da atividade" className="chapter-panel rhythm-panel">
+          <div className="panel-heading"><span>Atividade pública recente</span><span className="subtle-pill">Últimos {rhythm.windowDays} dias</span></div>
           {rhythm.mostActiveDay && rhythm.mostActivePeriod ? (
-            <dl className="mt-4 flex flex-wrap gap-8">
-              <div>
-                <dt>Dia com mais atividade</dt>
-                <dd className="text-xl font-bold">{rhythm.mostActiveDay.name}</dd>
-                <dd>{rhythm.mostActiveDay.events.toLocaleString("pt-BR")} {rhythm.mostActiveDay.events === 1 ? "evento" : "eventos"}</dd>
-              </div>
-              <div>
-                <dt>Período com mais atividade</dt>
-                <dd className="text-xl font-bold">{rhythm.mostActivePeriod.name}</dd>
-                <dd>{rhythm.mostActivePeriod.range}</dd>
-                <dd>{rhythm.mostActivePeriod.events.toLocaleString("pt-BR")} {rhythm.mostActivePeriod.events === 1 ? "evento" : "eventos"}</dd>
-              </div>
+            <dl className="rhythm-grid">
+              <div><dt>Dia mais ativo</dt><dd className="rhythm-value">{rhythm.mostActiveDay.name}</dd><dd className="metric-note">{rhythm.mostActiveDay.events} eventos</dd></div>
+              <div><dt>Período mais ativo</dt><dd className="rhythm-value">{rhythm.mostActivePeriod.name}</dd><dd className="metric-note">{rhythm.mostActivePeriod.range} · {rhythm.mostActivePeriod.events} eventos</dd></div>
             </dl>
-          ) : (
-            <p className="mt-4">Nenhum evento público disponível para identificar o ritmo nesta retrospectiva</p>
-          )}
-          <p className="mt-4">Eventos analisados: {rhythm.eventsAnalyzed.toLocaleString("pt-BR")}</p>
-          <p className="mt-2">Fuso de Brasília ({rhythm.timeZone})</p>
-          <p className="mt-4 text-sm">Últimos {rhythm.windowDays} dias no momento da geração, com até 300 eventos públicos; não representa o ano inteiro nem mede horas trabalhadas</p>
-          <p className="mt-2 text-sm">O dia e o período são contados separadamente e podem corresponder a eventos diferentes</p>
+          ) : <p className="empty-copy">Nenhum evento público disponível para identificar seu ritmo</p>}
+          <div className="rhythm-footer"><span>{rhythm.eventsAnalyzed} eventos analisados</span><span>Horário de Brasília</span></div>
+          <p className="panel-caption">Até 300 eventos públicos dos últimos {rhythm.windowDays} dias no momento da geração</p>
         </section>
       ) : (
         <>
@@ -110,19 +82,10 @@ export default async function StoryPage({ params }: {
           <WrappedReactions wrappedId={wrapped.id} usuario={wrapped.username} />
         </>
       )}
-      <nav aria-label="Avançar ou voltar nos capítulos" className="mt-6 flex flex-wrap gap-6">
-        {previous && (
-          <Link href={`${base}/${previous}`} className="underline">← Anterior</Link>
-        )}
-        {next ? (
-          <Link href={`${base}/${next}`} className="underline">Próximo →</Link>
-        ) : (
-          <Link href={`${base}/compartilhar`} className="underline">Compartilhar</Link>
-        )}
+      <nav aria-label="Avançar ou voltar nos capítulos" className="story-navigation">
+        <Link href={previous ? `${base}/${previous}` : base} className="back-link">← {previous ? "Anterior" : "Capa"}</Link>
+        <Link href={next ? `${base}/${next}` : `${base}/compartilhar`} className="primary-button">{next ? "Próximo capítulo" : "Compartilhar"} <span aria-hidden="true">→</span></Link>
       </nav>
-      <Link href={base} className="mt-6 inline-block underline">
-        ← Voltar à capa
-      </Link>
     </main>
   );
 }

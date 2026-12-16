@@ -10,14 +10,16 @@ export function GenerateWrappedForm() {
   });
 
   return (
-    <form action={formAction} className="mt-6 max-w-md space-y-3" aria-busy={pending}>
-      <label htmlFor="usuario" className="block font-medium">Usuário do GitHub</label>
+    <form action={formAction} className="generate-form" aria-busy={pending}>
+      <label htmlFor="usuario">Seu usuário do GitHub</label>
+      <div className="input-row">
+      <div className="username-field"><span aria-hidden="true">@</span>
       <input
         id="usuario"
         name="usuario"
         type="text"
         defaultValue={state.usuario}
-        placeholder="Ex.: arielemacedo"
+        placeholder="seu-usuario"
         required
         maxLength={39}
         autoCapitalize="none"
@@ -25,17 +27,18 @@ export function GenerateWrappedForm() {
         spellCheck={false}
         readOnly={pending}
         aria-describedby="usuario-help gerar-message"
-        className="block w-full rounded border p-3"
       />
-      <p id="usuario-help" className="text-sm">Digite apenas o nome do usuário, sem @ ou link</p>
+      </div>
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-purple-900 px-4 py-3 text-white disabled:opacity-60"
       >
         {pending ? "Gerando retrospectiva…" : "Gerar Wrapped"}
+        {!pending && <span aria-hidden="true"> ↗</span>}
       </button>
-      <p id="gerar-message" role="status" aria-live="polite">
+      </div>
+      <p id="usuario-help">Digite apenas o nome do usuário, sem @ ou link</p>
+      <p id="gerar-message" className="generate-message" role="status" aria-live="polite">
         {pending ? "Buscando dados e salvando a retrospectiva…" : state.message}
       </p>
     </form>

@@ -7,6 +7,32 @@ Retrospectiva da atividade pública do GitHub com Next.js 16 e Supabase
 - [Plano e aprendizados](PLANO.md)
 - [Enunciado](atividade-github-wrapped.md)
 
+## Visual da Home
+
+Paleta roxo escuro definida em variáveis de `app/globals.css`, com fundo,
+texto secundário e destaque lilás. A fonte Geist configurada no
+layout é aplicada ao corpo da página
+O cabeçalho compartilhado tem links para Início e Ranking, além de um atalho
+de teclado para pular ao conteúdo. A Home tem título e formulário à esquerda,
+cartão ilustrativo lilás à direita, faixa de capítulos e lista real dos mais vistos
+Usa duas colunas em telas largas e uma coluna até 640px, com rodapé compartilhado
+Foco visível, mensagem de validação e ausência de rolagem horizontal em 375px
+verificados no navegador, junto da disposição em 1280px. Lint e build passaram
+O fundo, a fonte, o cabeçalho e o rodapé são globais. Capa, capítulos, ranking,
+reações, compartilhamento, carregamento e erros usam a mesma linguagem visual,
+com títulos destacados, superfícies escuras e botões roxos (`#7035a3`)
+O player tem barra por capítulo com link, indicação do passo atual e controles
+de pausa; barras nativas mantêm nomes acessíveis e cor definida por CSS
+Capa, cinco capítulos, ranking e compartilhamento conferidos em 375px sem
+rolagem horizontal; resumo e modal também revisados em computador
+Navegação pelas barras, pausa preservada e fechamento do modal verificados
+
+A apresentação interna usa superfícies neutras, títulos sem repetição e nomes
+visíveis nas etapas do player. Os números recebem destaque, linguagens têm
+barras proporcionais à contagem e o resumo reúne três totais e os destaques
+Os limites do ritmo permanecem visíveis no capítulo e no resumo
+Resumo e compartilhamento usam o mesmo card compacto com perfil, edição e dados
+
 ## Executar localmente
 
 ```powershell

@@ -408,6 +408,21 @@ Requisitos completos em `atividade-github-wrapped.md`
 
 ## Progresso
 
+- Aprendizado sobre estilização: usei variáveis CSS para manter as cores
+  consistentes, agrupei informações relacionadas e adaptei os layouts para
+  computador e celular. Reutilizei estilos nos botões, cartões e navegação
+- Revisada a apresentação interna: títulos sem repetição, etapas identificadas,
+  resultados em primeiro plano e resumo compacto, com limites do ritmo visíveis
+  Páginas internas conferidas em 375px, sem rolagem horizontal; lint e build passaram
+- Estilizadas Home e cabeçalho com roxo escuro, variáveis CSS, fonte Geist,
+  navegação e formulário com foco visível; disposição responsiva verificada
+  em 375px e 1280px, com validação preservada; lint e build passaram
+- Estilizadas capa, cinco capítulos, ranking, reações, compartilhamento e estados
+  de carregamento e erro, mantendo o roxo configurado e a composição visual comum
+  Player com barras clicáveis, passo atual, pausa e links de navegação
+- Revisão visual: páginas internas em 375px sem rolagem horizontal; resumo,
+  ranking e modal em computador; pausa preservada e navegação pelas barras
+  verificadas; lint e build passaram
 - Home com formulário e lista real dos mais vistos, reutilizando consulta e
   componente do ranking, com Suspense e mensagem para falha de consulta
 - Aprendizado sobre Home: reutilizei a consulta e o componente do ranking para

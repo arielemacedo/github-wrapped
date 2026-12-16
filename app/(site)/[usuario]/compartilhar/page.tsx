@@ -6,7 +6,7 @@ export default async function SharePage({ params }: {
   const { usuario } = await params;
 
   return (
-    <main className="p-8">
+    <main className="route-page share-page">
       <ShareContent usuario={usuario} />
     </main>
   );
