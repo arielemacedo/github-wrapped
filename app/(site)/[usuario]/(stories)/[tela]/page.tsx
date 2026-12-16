@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { chapters } from "@/lib/chapters";
 import { WRAPPED_YEAR } from "@/lib/config";
 import { getWrapped } from "@/lib/wrapped";
+import { WrappedSummary } from "@/components/wrapped-summary";
 
 export default async function StoryPage({ params }: {
   params: Promise<{ usuario: string; tela: string }>;
@@ -12,10 +13,10 @@ export default async function StoryPage({ params }: {
   const currentIndex = chapters.indexOf(tela);
   if (currentIndex === -1) notFound();
 
-  const usesSavedData = tela === "numeros" || tela === "linguagens" || tela === "destaque";
-  const wrapped = usesSavedData ? await getWrapped(usuario, WRAPPED_YEAR) : null;
-  if (usesSavedData && !wrapped) notFound();
+  const wrapped = await getWrapped(usuario, WRAPPED_YEAR);
+  if (!wrapped) notFound();
   const featuredRepository = wrapped?.data.repositories.featuredRepository;
+  const rhythm = wrapped?.data.rhythm;
 
   const previous = currentIndex > 0 ? chapters[currentIndex - 1] : undefined;
   const next = chapters[currentIndex + 1];
@@ -77,8 +78,33 @@ export default async function StoryPage({ params }: {
           )}
           <p className="mt-4 text-sm">Repositório com mais estrelas no momento da geração; em caso de empate, o nome completo em ordem alfabética define o destaque</p>
         </section>
+      ) : tela === "ritmo" && wrapped && rhythm ? (
+        <section className="mt-6" aria-labelledby="rhythm-title">
+          <h2 id="rhythm-title" className="text-2xl font-bold">Ritmo · {wrapped.year}</h2>
+          {rhythm.mostActiveDay && rhythm.mostActivePeriod ? (
+            <dl className="mt-4 flex flex-wrap gap-8">
+              <div>
+                <dt>Dia com mais atividade</dt>
+                <dd className="text-xl font-bold">{rhythm.mostActiveDay.name}</dd>
+                <dd>{rhythm.mostActiveDay.events.toLocaleString("pt-BR")} {rhythm.mostActiveDay.events === 1 ? "evento" : "eventos"}</dd>
+              </div>
+              <div>
+                <dt>Período com mais atividade</dt>
+                <dd className="text-xl font-bold">{rhythm.mostActivePeriod.name}</dd>
+                <dd>{rhythm.mostActivePeriod.range}</dd>
+                <dd>{rhythm.mostActivePeriod.events.toLocaleString("pt-BR")} {rhythm.mostActivePeriod.events === 1 ? "evento" : "eventos"}</dd>
+              </div>
+            </dl>
+          ) : (
+            <p className="mt-4">Nenhum evento público disponível para identificar o ritmo nesta retrospectiva</p>
+          )}
+          <p className="mt-4">Eventos analisados: {rhythm.eventsAnalyzed.toLocaleString("pt-BR")}</p>
+          <p className="mt-2">Fuso de Brasília ({rhythm.timeZone})</p>
+          <p className="mt-4 text-sm">Últimos {rhythm.windowDays} dias no momento da geração, com até 300 eventos públicos; não representa o ano inteiro nem mede horas trabalhadas</p>
+          <p className="mt-2 text-sm">O dia e o período são contados separadamente e podem corresponder a eventos diferentes</p>
+        </section>
       ) : (
-        <p className="mt-2">Esta página recebe o usuário e a tela pelo endereço.</p>
+        <WrappedSummary wrapped={wrapped} />
       )}
       <nav aria-label="Avançar ou voltar nos capítulos" className="mt-6 flex flex-wrap gap-6">
         {previous && (

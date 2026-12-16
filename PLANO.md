@@ -296,6 +296,19 @@ Requisitos completos em `atividade-github-wrapped.md`
   descrição, estrelas e link, com mensagens quando não há repositório ou descrição
 - Aprendizado sobre destaque: exibi o repositório destaque salvo no banco e usei
   mensagens alternativas quando não há descrição ou repositório
+- Implementado: capítulo Ritmo exibe dia, período, faixa de horário e contagens
+  salvos, com fuso de Brasília, limites da API e mensagem sem eventos
+- Implementado: capítulo Resumo reúne perfil, totais, linguagem principal,
+  repositório destaque e ritmo em `components/wrapped-summary.tsx`
+  Os cinco capítulos agora consultam a retrospectiva salva no banco
+- Aprendizado sobre ritmo e resumo: exibi o ritmo com o fuso e os limites dos
+  dados e reuni os destaques salvos em um componente de resumo reutilizável
+- Verificação do Resumo: dados reais conferidos no navegador; cenários
+  controlados cobriram destaques, valores zero e ausência de dados opcionais
+  Lint e build passaram; integração com compartilhamento ainda pendente
+- Verificação da tela Ritmo: dados reais conferidos no navegador e cenários
+  controlados com e sem eventos, singular/plural, fuso, limites e ausência
+  de retrospectiva; lint e build passaram
 - Verificação do destaque: dados reais conferidos no navegador; cenários
   controlados cobriram ausência, descrição, zero estrelas, singular e link
   Lint e build passaram

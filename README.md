@@ -200,7 +200,18 @@ de repositórios por linguagem principal e mensagem quando a lista está vazia
 Não mede linhas de código ou tempo de uso
 O capítulo Destaque lê `featuredRepository` salvo e exibe nome, descrição,
 estrelas e link para o GitHub, com mensagens para ausência de repositório ou
-descrição. Ritmo e Resumo ainda são provisórios
+descrição. O capítulo Ritmo exibe dia e período com mais eventos, suas contagens,
+total analisado, fuso de Brasília e aviso dos últimos 30 dias e até 300 eventos
+Dia e período são destaques independentes; há mensagem quando não existem eventos
+Ritmo verificado no navegador e em cenários controlados com e sem dados,
+faixa de horário, singular/plural, fuso, limites e retrospectiva ausente
+Lint e build passaram
+O Resumo usa `components/wrapped-summary.tsx` para reunir perfil, totais,
+linguagem principal, repositório destaque e ritmo a partir dos dados salvos
+Todos os cinco capítulos consultam a retrospectiva no banco; o componente do
+resumo está separado para reutilização no compartilhamento, ainda pendente
+Resumo real conferido no navegador; cenários controlados cobriram destaques,
+valores zero e ausência de nome, linguagem, repositório e eventos
 Verificado o destaque real no navegador; cenários controlados cobriram ausência,
 descrição, zero estrelas, singular e link externo. Lint e build passaram
 Linguagens verificadas no navegador; cenários controlados cobriram lista vazia,
