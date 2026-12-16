@@ -17,6 +17,12 @@ export type GitHubRepository = {
   stargazers_count: number;
 };
 
+export type GitHubEvent = {
+  id: string;
+  type: string;
+  created_at: string;
+};
+
 async function requestGitHub(path: string): Promise<Response | null> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
@@ -76,4 +82,29 @@ export async function getGitHubRepositories(usuario: string): Promise<GitHubRepo
     if (!hasNextPage) return repositories;
     page += 1;
   }
+}
+
+export async function getGitHubPublicEvents(usuario: string): Promise<GitHubEvent[] | null> {
+  if (!/^[a-zA-Z0-9-]{1,39}$/.test(usuario)) return null;
+  const events: GitHubEvent[] = [];
+
+  // A API limita a linha do tempo aos últimos 30 dias e até 300 eventos.
+  for (let page = 1; page <= 3; page += 1) {
+    const response = await requestGitHub(
+      `/users/${encodeURIComponent(usuario)}/events/public?per_page=100&page=${page}`,
+    );
+    if (!response) return null;
+
+    const pageEvents: GitHubEvent[] = await response.json();
+    events.push(...pageEvents.map((event) => ({
+      id: event.id,
+      type: event.type,
+      created_at: event.created_at,
+    })));
+
+    const hasNextPage = response.headers.get("link")?.includes('rel="next"');
+    if (!hasNextPage || pageEvents.length === 0) break;
+  }
+
+  return events.slice(0, 300);
 }

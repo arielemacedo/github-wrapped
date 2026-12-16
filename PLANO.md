@@ -205,7 +205,15 @@ Requisitos completos em `atividade-github-wrapped.md`
 - Verificação das métricas: oito cenários controlados passaram, incluindo
   lista vazia, empates, limite de cinco linguagens e preservação dos dados
   recebidos. Lint e build passaram
-- Pendente: eventos, métricas de ritmo e persistência no Supabase;
+- Implementado: eventos públicos em até três páginas de 100 resultados,
+  guardando identificador, tipo e data/hora para o cálculo do ritmo
+- Aprendizado sobre eventos: reaproveitei a paginação para buscar eventos
+  públicos, limitando a consulta a três páginas e 300 resultados. Guardei as
+  datas para calcular o ritmo depois, considerando a limitação dos últimos 30 dias
+- Verificação dos eventos: lint e build passaram; consulta real retornou
+  52 eventos públicos. Doze cenários controlados cobriram paginação, limite
+  de 300, lista vazia, validação, 404 e falhas
+- Pendente: métricas de ritmo e persistência no Supabase;
   as telas da retrospectiva ainda precisam passar a ler os dados salvos no banco
 
 ## 8. Sistema de cache

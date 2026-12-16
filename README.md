@@ -25,7 +25,7 @@ Verificações: `npm run lint` e `npm run build`
 - `app/(site)/ranking/page.tsx`: ranking em `/ranking`, com dois Suspense
   independentes para as listas; consultas e streaming real pendentes do banco
 - `app/(site)/[usuario]/page.tsx`: capa com perfil público do GitHub buscado no servidor
-- `lib/github.ts`: consulta ao perfil e aos repositórios públicos; módulo restrito
+- `lib/github.ts`: consulta ao perfil, aos repositórios e aos eventos públicos; módulo restrito
   ao servidor com `server-only`. Repositórios são buscados em páginas de até 100,
   até o cabeçalho Link deixar de informar uma próxima página
 - `app/(site)/[usuario]/not-found.tsx`: usuário não encontrado
@@ -70,6 +70,13 @@ A função `getGitHubRepositories` está preparada para a próxima etapa de mét
 mas ainda não é chamada pelas telas. Retorna uma lista vazia para perfis sem
 repositórios e `null` para usuário não encontrado ou nome inválido; falhas em
 qualquer página interrompem a consulta, sem devolver uma lista parcial
+
+`getGitHubPublicEvents` busca somente eventos públicos em até três páginas de
+100 resultados, parando antes se não houver próxima página. Retém identificador,
+tipo e data/hora para o cálculo do ritmo, ainda não implementado
+A linha do tempo da API cobre os últimos 30 dias e até 300 eventos, não o ano
+inteiro. Lista vazia significa ausência de eventos disponíveis; usuário não
+encontrado ou nome inválido retorna `null`, e falhas interrompem a consulta
 
 `calculateRepositoryMetrics` recebe a lista completa e não faz novas consultas
 A linguagem considerada é a principal de cada repositório; repositórios sem
