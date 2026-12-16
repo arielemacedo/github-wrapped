@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getWrapped } from "@/lib/wrapped";
 import { WRAPPED_YEAR } from "@/lib/config";
+import { UpdateWrappedForm } from "@/components/update-wrapped-form";
 
 export default async function UserPage({ params }: {
   params: Promise<{ usuario: string }>;
@@ -31,6 +32,7 @@ export default async function UserPage({ params }: {
           Compartilhar
         </Link>
       </div>
+      <UpdateWrappedForm usuario={wrapped.username} />
       <Link href="/" className="mt-6 inline-block underline">
         ← Voltar ao início
       </Link>

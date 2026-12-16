@@ -120,11 +120,21 @@ revalidação pode servir dados anteriores enquanto busca novos em segundo plano
 O `no-store` do fetch interno evita outra camada de cache HTTP: o resultado da
 função, incluindo paginação completa, é o que o Next reutiliza
 Após salvar, a action invalida `wrapped-{usuario}` e `ranking` antes de redirecionar
-Não há cache em funções de gravação. Cache do ranking e invalidação forçada do
-GitHub pelo botão Atualizar serão integrados nas respectivas etapas
+Não há cache em funções de gravação. Cache do ranking será integrado com suas consultas
 Verificação local com instrumentação temporária: duas requisições HTTP 200 à
 capa executaram uma única consulta ao banco; mensagens reproduzidas pelo cache
 foram distinguidas da execução real. Instrumentação removida após o teste
+
+O botão Atualizar na capa usa `components/update-wrapped-form.tsx` e a action
+`atualizarWrapped` em `lib/actions.ts`, com validação, estado pendente e mensagens
+A action exige uma retrospectiva salva, invalida a tag GitHub antes de gerar e
+salvar os dados novos e invalida as tags da retrospectiva e do ranking após salvar
+Usa o mesmo upsert, preservando id, views, created_at e os vínculos com reações
+Falhas não removem os dados salvos e permitem tentar novamente
+Atualização real conferida no navegador e no banco, com id, views e created_at
+preservados e updated_at renovado. Reações existentes ainda serão verificadas
+quando essa funcionalidade estiver implementada. Cenários controlados cobriram
+validação, ausência, falhas e ordem das tags; lint e build passaram
 
 O grupo `(stories)` mantém o layout do player acima de `[tela]`, compartilhando
 o player entre capítulos sem acrescentar um segmento ao endereço

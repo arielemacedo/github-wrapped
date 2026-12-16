@@ -267,8 +267,15 @@ Requisitos completos em `atividade-github-wrapped.md`
   faz a próxima leitura buscar o resultado atualizado em vez de reutilizar o antigo
 - Verificação: lint e build passaram; duas leituras HTTP da capa reutilizaram
   a consulta ao banco, conferida com instrumentação temporária depois removida
-- Pendente: cache das consultas do ranking e invalidação forçada do GitHub
-  pelo botão Atualizar; verificar esses fluxos quando implementados
+- Implementado: botão Atualizar invalida o cache GitHub antes da geração e o
+  cache da retrospectiva e do ranking depois de salvar
+- Aprendizado sobre atualização: implementei a atualização buscando dados novos
+  no GitHub e renovando o cache depois de salvar, sem zerar as visualizações
+- Verificação da atualização: fluxo real no navegador e banco, preservando id,
+  views e created_at e renovando updated_at; cenários controlados verificaram
+  entradas, ausência, falhas e ordem de invalidação
+- Pendente: cache das consultas do ranking; verificar preservação de reações
+  existentes quando a funcionalidade de reações estiver implementada
 - use cache, cacheLife e cacheTag nas chamadas GitHub e no ranking.
 - Tags por usuário e para ranking; cache público sem cookies ou headers.
 - Garantir que Atualizar consulte dados novos e invalide dados dependentes.
