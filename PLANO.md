@@ -378,6 +378,13 @@ Requisitos completos em `atividade-github-wrapped.md`
 
 ## Bônus escolhido — autenticação com GitHub
 
+- Implementado: login e logout pelo Supabase Auth, callback de autenticação,
+  proteção com `proxy.ts` e área Meus Wrappeds com associações privadas por conta
+- Aprendizado: implementei o login com GitHub pelo Supabase Auth, protegi a área
+  Meus Wrappeds e associei as retrospectivas geradas à conta autenticada
+- Verificação: lint e build passaram; redirecionamento sem sessão e callback
+  sem código verificados; criação do cliente de sessão aguarda a requisição
+  com `connection()` para evitar operações instáveis durante a pré-renderização
 - Implementar após os requisitos obrigatórios: login com GitHub pelo
   Supabase Auth, área “Meus Wrappeds” e `proxy.ts` protegendo essa área.
 - Associar os Wrappeds à pessoa autenticada para listar os seus registros,

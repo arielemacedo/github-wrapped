@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { generateWrapped, getWrapped } from "./wrapped";
 import { WRAPPED_YEAR } from "./config";
 import { saveReaction } from "./reactions";
+import { rememberWrapped } from "./auth";
 
 export type ReactionState = { message: string };
 
@@ -85,6 +86,7 @@ export async function gerarWrapped(
   let wrapped;
   try {
     wrapped = await generateWrapped(usuario, WRAPPED_YEAR);
+    if (wrapped) await rememberWrapped(wrapped.username, WRAPPED_YEAR);
   } catch {
     return {
       message: "Não foi possível gerar a retrospectiva agora. Tente novamente",

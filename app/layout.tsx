@@ -32,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <nav aria-label="Navegação principal">
               <Link href="/">Início</Link>
               <Link href="/ranking">Ranking ↗</Link>
+              <Link href="/meus-wrappeds">Minha conta</Link>
             </nav>
         </header>
         <div id="conteudo" tabIndex={-1}>{children}</div>
