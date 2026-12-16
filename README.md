@@ -268,6 +268,28 @@ persistência após reabrir o resumo e preservação ao atualizar a retrospectiv
 Uma reação de cada tipo foi mantida na retrospectiva de `arielemacedo` durante
 a verificação. Cenários controlados cobriram validação, ausência, falhas,
 ordem das tags e contagem acima de mil. Lint e build passaram
+
+## API e visualizações
+
+- `app/api/wrapped/[usuario]/route.ts`: GET devolve o registro da edição
+  configurada, com JSON salvo, views e datas; retorna 404 se ausente
+- `app/api/wrapped/[usuario]/view/route.ts`: POST registra uma visualização
+  pela função SQL `increment_views`, sem ler e regravar um contador no JavaScript
+- `lib/wrapped.ts`: `incrementWrappedViews` chama a função do banco pelo servidor
+- `components/player/view-tracker.tsx`: envia o POST uma vez por montagem do
+  player e usuário, sem repetir a cada capítulo ou na repetição do efeito pelo
+  Strict Mode; recarregar a página inicia uma nova visita
+
+O POST invalida `wrapped-{usuario}` e `ranking` com `revalidateTag` e `expire: 0`
+Route Handlers usam esse mecanismo porque `updateTag` é exclusivo de actions
+O GET usa o cache da função `getWrapped`, mas sua resposta HTTP não é armazenada
+Falhas devolvem mensagens seguras com status 500; falha na contagem não bloqueia
+o player. A contagem representa aberturas, sem identificar visitantes únicos
+
+Verificados: GET com dados reais, 404, método incompatível 405 e cinco POSTs
+simultâneos preservando os cinco incrementos. Abertura no navegador somou uma
+visita e a troca de capítulo não somou outra. Cenários controlados cobriram
+falhas de leitura e escrita e invalidação após sucesso. Lint e build passaram
 Verificado o destaque real no navegador; cenários controlados cobriram ausência,
 descrição, zero estrelas, singular e link externo. Lint e build passaram
 Linguagens verificadas no navegador; cenários controlados cobriram lista vazia,

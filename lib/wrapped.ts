@@ -31,6 +31,11 @@ export type WrappedRecord = {
   updated_at: string;
 };
 
+export async function incrementWrappedViews(wrappedId: string): Promise<void> {
+  const { error } = await getSupabase().rpc("increment_views", { w: wrappedId });
+  if (error) throw new Error("Não foi possível registrar a visualização");
+}
+
 export async function getWrapped(usuario: string, year: number): Promise<WrappedRecord | null> {
   "use cache";
 

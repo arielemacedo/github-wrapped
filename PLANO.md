@@ -356,6 +356,17 @@ Requisitos completos em `atividade-github-wrapped.md`
 
 ## 10. API Routes
 
+- Aprendizado: criei uma rota GET para consultar a retrospectiva e uma POST
+  para registrar visualizações com incremento direto no banco. O contador guarda
+  a quantidade de aberturas do player para ordenar os Wrappeds mais vistos,
+  sem identificar quem acessou
+- Implementado: GET devolve retrospectiva salva ou 404; POST chama o incremento
+  atômico do banco e invalida tags com `revalidateTag` e `{ expire: 0 }`
+- Integrado: `ViewTracker` no layout do player registra uma abertura sem repetir
+  a contagem ao trocar de capítulo; recarregar a página conta uma nova visita
+- Verificação: dados reais, 404 e 405; cinco POSTs simultâneos preservaram os
+  cinco incrementos; abertura e navegação verificadas no navegador; falhas e
+  ordem de invalidação verificadas em cenários controlados; lint e build passaram
 - GET /api/wrapped/[usuario]: JSON persistido e 404 quando ausente.
 - POST /api/wrapped/[usuario]/view: incremento atômico e atualização do cache
   com mecanismo compatível com Route Handlers (updateTag é de actions).

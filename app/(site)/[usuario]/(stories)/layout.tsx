@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { AutoAdvance } from "@/components/player/auto-advance";
+import { ViewTracker } from "@/components/player/view-tracker";
 
 async function ChapterLinks({ params }: {
   params: Promise<{ usuario: string }>;
@@ -18,6 +19,7 @@ async function ChapterLinks({ params }: {
         <Link href={`${base}/resumo`} className="underline">Resumo</Link>
       </nav>
       <AutoAdvance usuario={usuario} />
+      <ViewTracker usuario={usuario} />
     </>
   );
 }
