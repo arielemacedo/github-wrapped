@@ -197,7 +197,12 @@ O capítulo Números lê repositórios públicos, seguidores e estrelas salvos n
 com formatação `pt-BR` e aviso de que são dados no momento da geração
 O capítulo Linguagens exibe `topLanguages` salvo, em lista ordenada, com quantidade
 de repositórios por linguagem principal e mensagem quando a lista está vazia
-Não mede linhas de código ou tempo de uso; os demais capítulos ainda são provisórios
+Não mede linhas de código ou tempo de uso
+O capítulo Destaque lê `featuredRepository` salvo e exibe nome, descrição,
+estrelas e link para o GitHub, com mensagens para ausência de repositório ou
+descrição. Ritmo e Resumo ainda são provisórios
+Verificado o destaque real no navegador; cenários controlados cobriram ausência,
+descrição, zero estrelas, singular e link externo. Lint e build passaram
 Linguagens verificadas no navegador; cenários controlados cobriram lista vazia,
 singular/plural e retrospectiva ausente. Lint e build passaram
 Verificados no navegador: números de uma retrospectiva salva e conteúdo ausente

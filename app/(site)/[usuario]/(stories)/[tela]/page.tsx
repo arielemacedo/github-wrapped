@@ -12,9 +12,10 @@ export default async function StoryPage({ params }: {
   const currentIndex = chapters.indexOf(tela);
   if (currentIndex === -1) notFound();
 
-  const usesSavedData = tela === "numeros" || tela === "linguagens";
+  const usesSavedData = tela === "numeros" || tela === "linguagens" || tela === "destaque";
   const wrapped = usesSavedData ? await getWrapped(usuario, WRAPPED_YEAR) : null;
   if (usesSavedData && !wrapped) notFound();
+  const featuredRepository = wrapped?.data.repositories.featuredRepository;
 
   const previous = currentIndex > 0 ? chapters[currentIndex - 1] : undefined;
   const next = chapters[currentIndex + 1];
@@ -58,6 +59,23 @@ export default async function StoryPage({ params }: {
             <p className="mt-4">Nenhuma linguagem identificada nos repositórios públicos desta retrospectiva</p>
           )}
           <p className="mt-4 text-sm">Dados salvos no momento da geração, sem medir linhas de código ou tempo de uso</p>
+        </section>
+      ) : tela === "destaque" && wrapped ? (
+        <section className="mt-6" aria-labelledby="featured-title">
+          <h2 id="featured-title" className="text-2xl font-bold">Repositório destaque · {wrapped.year}</h2>
+          {featuredRepository ? (
+            <div className="mt-4 space-y-3">
+              <h3 className="text-xl font-bold">{featuredRepository.name}</h3>
+              <p>{featuredRepository.description || "Este repositório não possui descrição"}</p>
+              <p>{featuredRepository.stargazers_count.toLocaleString("pt-BR")} {featuredRepository.stargazers_count === 1 ? "estrela recebida" : "estrelas recebidas"}</p>
+              <a href={featuredRepository.html_url} target="_blank" rel="noopener noreferrer" className="inline-block underline">
+                Ver repositório no GitHub (abre em nova aba)
+              </a>
+            </div>
+          ) : (
+            <p className="mt-4">Nenhum repositório público disponível para destacar nesta retrospectiva</p>
+          )}
+          <p className="mt-4 text-sm">Repositório com mais estrelas no momento da geração; em caso de empate, o nome completo em ordem alfabética define o destaque</p>
         </section>
       ) : (
         <p className="mt-2">Esta página recebe o usuário e a tela pelo endereço.</p>

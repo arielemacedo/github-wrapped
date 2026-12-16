@@ -292,6 +292,13 @@ Requisitos completos em `atividade-github-wrapped.md`
   repositórios por linguagem principal e mensagem para lista vazia
 - Aprendizado sobre linguagens: usei `.map()` para exibir o ranking de linguagens
   salvo no banco e tratei o caso de lista vazia
+- Implementado: capítulo Destaque lê o repositório salvo, mostrando nome,
+  descrição, estrelas e link, com mensagens quando não há repositório ou descrição
+- Aprendizado sobre destaque: exibi o repositório destaque salvo no banco e usei
+  mensagens alternativas quando não há descrição ou repositório
+- Verificação do destaque: dados reais conferidos no navegador; cenários
+  controlados cobriram ausência, descrição, zero estrelas, singular e link
+  Lint e build passaram
 - Verificação das linguagens: lista real conferida no navegador; cenários
   controlados cobriram lista vazia, singular/plural e retrospectiva ausente
   Lint e build passaram
