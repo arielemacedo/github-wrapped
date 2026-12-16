@@ -12,6 +12,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
   const router = useRouter();
   const [paused, setPaused] = useState(false);
   const [progress, setProgress] = useState({ path: "", percent: 0 });
+  const playerRef = useRef<HTMLDivElement>(null);
   const clock = useRef({ path: "", elapsed: 0 });
   const base = `/${encodeURIComponent(usuario)}`;
   const index = chapters.findIndex((chapter) => pathname === `${base}/${chapter}`);
@@ -72,9 +73,60 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [base, index, next, router]);
 
+  useEffect(() => {
+    const player = playerRef.current?.closest(".stories-shell");
+    if (index < 0 || !player) return;
+    let gesture: { identifier: number; x: number; y: number } | null = null;
+    const blocked = () => Boolean(document.querySelector(
+      "dialog[open], [data-story-loading], [data-story-error]",
+    ));
+    const cancelGesture = () => { gesture = null; };
+
+    function onTouchStart(event: TouchEvent) {
+      cancelGesture();
+      if (event.touches.length !== 1 || blocked()) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest(
+        "input, textarea, select, button, a, [contenteditable]:not([contenteditable='false']), [role='slider']",
+      )) return;
+      const touch = event.touches[0];
+      gesture = { identifier: touch.identifier, x: touch.clientX, y: touch.clientY };
+    }
+
+    function onAdditionalTouch(event: TouchEvent) {
+      if (event.touches.length !== 1) cancelGesture();
+    }
+
+    function onTouchEnd(event: TouchEvent) {
+      const start = gesture;
+      cancelGesture();
+      if (!start || event.touches.length !== 0 || event.changedTouches.length !== 1 || blocked()) return;
+      const touch = event.changedTouches[0];
+      if (touch.identifier !== start.identifier) return;
+      const deltaX = touch.clientX - start.x;
+      const deltaY = touch.clientY - start.y;
+      if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+      const destination = deltaX < 0 ? next : chapters[index - 1];
+      if (destination) router.push(`${base}/${destination}`, { scroll: false });
+    }
+
+    // O gesto começa somente no player; outro dedo, mesmo fora dele, cancela.
+    player.addEventListener("touchstart", onTouchStart as EventListener, { passive: true });
+    player.addEventListener("touchend", onTouchEnd as EventListener, { passive: true });
+    window.addEventListener("touchstart", onAdditionalTouch, { passive: true });
+    window.addEventListener("touchcancel", cancelGesture, { passive: true });
+    return () => {
+      player.removeEventListener("touchstart", onTouchStart as EventListener);
+      player.removeEventListener("touchend", onTouchEnd as EventListener);
+      window.removeEventListener("touchstart", onAdditionalTouch);
+      window.removeEventListener("touchcancel", cancelGesture);
+    };
+  }, [base, index, next, router]);
+
   if (index < 0) return null;
   return (
-    <div className="story-player">
+    <div ref={playerRef} className="story-player">
       <div className="player-toolbar">
         <Link href={base} className="text-link">← Capa</Link>
         <p>{!next ? "Último capítulo — você chegou ao resumo" : paused ? "Avanço automático pausado" : ""}</p>
