@@ -44,6 +44,22 @@ Abra http://localhost:3001
 
 Verificações: `npm run lint` e `npm run build`
 
+## Requisitos do Next.js → Arquivos
+
+| # | Requisito | Arquivos |
+| --- | --- | --- |
+| 1 | Sistema de Roteamento | `app/(site)/page.tsx`, `app/(site)/ranking/page.tsx`, `app/(site)/[usuario]/page.tsx`, `app/(site)/[usuario]/(stories)/[tela]/page.tsx`, `app/(site)/[usuario]/compartilhar/page.tsx`, `app/(site)/[usuario]/@modal/(.)compartilhar/page.tsx` |
+| 2 | Sistema de Layouts | `app/layout.tsx`, `app/(site)/[usuario]/layout.tsx`, `app/(site)/[usuario]/(stories)/layout.tsx` |
+| 3 | Sistema de Navegação | `components/player/auto-advance.tsx` (`useRouter`, teclado), `app/(site)/[usuario]/(stories)/layout.tsx` (`<Link>`) |
+| 4 | Loading e Streaming | `app/(site)/[usuario]/loading.tsx`, `app/(site)/[usuario]/(stories)/[tela]/loading.tsx`, `app/(site)/ranking/page.tsx` (`<Suspense>`), `app/(site)/page.tsx` (`<Suspense>`) |
+| 5 | Tratamento de Erros | `app/(site)/[usuario]/not-found.tsx`, `app/(site)/[usuario]/(stories)/[tela]/not-found.tsx`, `app/(site)/[usuario]/error.tsx`, `app/(site)/[usuario]/(stories)/[tela]/error.tsx`, `app/(site)/ranking/error.tsx` |
+| 6 | Server Components | `app/(site)/page.tsx`, `app/(site)/ranking/page.tsx`, `app/(site)/[usuario]/page.tsx`, `app/(site)/[usuario]/(stories)/[tela]/page.tsx` |
+| 7 | Busca de Dados | `lib/github.ts`, `lib/metrics.ts`, `lib/supabase.ts`, `lib/wrapped.ts`, `lib/ranking.ts` |
+| 8 | Sistema de Cache | `lib/github.ts`, `lib/wrapped.ts`, `lib/ranking.ts` (`'use cache'`, `cacheLife`, `cacheTag`) |
+| 9 | Server Actions | `lib/actions.ts` (`gerarWrapped`, `reagir`, `atualizarWrapped`, `updateTag`) |
+| 10 | API Routes | `app/api/wrapped/[usuario]/route.ts` (`GET`), `app/api/wrapped/[usuario]/view/route.ts` (`POST`) |
+| Bônus | Login com GitHub | `proxy.ts`, `app/(site)/entrar/page.tsx`, `app/auth/callback/route.ts`, `app/(site)/meus-wrappeds/page.tsx`, `lib/auth.ts`, `lib/auth-actions.ts` |
+
 ## Estrutura
 
 - `app/layout.tsx`: estrutura compartilhada e cabeçalho
@@ -91,11 +107,10 @@ Verificações: `npm run lint` e `npm run build`
 
 Capa e cinco capítulos leem dados salvos; ranking usa visualizações e reações reais
 Formulário da Home gera e salva a retrospectiva de 2026 antes de abrir a capa
-Os cálculos dos repositórios estão preparados, mas ainda não alimentam as telas
-A capa já consulta o Supabase; os capítulos ainda não exibem as métricas salvas
+A capa e os capítulos exibem o perfil e as métricas persistidos no Supabase
 
-A função `getGitHubRepositories` está preparada para a próxima etapa de métricas,
-mas ainda não é chamada pelas telas. Retorna uma lista vazia para perfis sem
+A função `getGitHubRepositories` é chamada durante a geração, antes do cálculo
+e da persistência das métricas. Retorna uma lista vazia para perfis sem
 repositórios e `null` para usuário não encontrado ou nome inválido; falhas em
 qualquer página interrompem a consulta, sem devolver uma lista parcial
 
@@ -113,7 +128,7 @@ são madrugada (00h–05h59), manhã (06h–11h59), tarde (12h–17h59) e noite
 são ignorados. Sem dados válidos, os destaques são `null`
 Empates seguem a ordem de segunda a domingo e de madrugada a noite
 O resultado representa eventos públicos disponíveis, sem medir horas trabalhadas,
-produtividade ou atividade anual completa; ainda não é exibido nas telas
+produtividade ou atividade anual completa; é exibido no capítulo Ritmo e no resumo
 
 `calculateRepositoryMetrics` recebe a lista completa e não faz novas consultas
 A linguagem considerada é a principal de cada repositório; repositórios sem
@@ -185,23 +200,30 @@ O script foi executado no projeto Supabase da atividade
 As tabelas permitem leitura pública com RLS; as escritas e o incremento ficam
 restritos ao papel `service_role`, que será usado somente no servidor
 O campo `updated_at` deverá ser atualizado pela aplicação ao regravar os dados
-O script não configura autenticação nem conecta a aplicação ao Supabase
+O provedor GitHub precisa ser habilitado no painel do Supabase Auth
 
 ## Conexão com o Supabase
 
 `lib/supabase.ts` prepara um cliente exclusivo do servidor com
-`@supabase/supabase-js`. As telas ainda não usam esse cliente
+`@supabase/supabase-js`, usado pelas consultas e gravações das retrospectivas
 
 Após criar o projeto no Supabase, preencher em `.env.local`:
 
 - `SUPABASE_URL`: endereço do projeto
 - `SUPABASE_SECRET_KEY`: chave secreta do projeto, usada somente no servidor
+- `SUPABASE_PUBLISHABLE_KEY`: chave pública usada pelo cliente de autenticação
+- `SITE_URL`: endereço da aplicação, como `http://localhost:3001` em desenvolvimento ou a URL pública da Vercel
 
 Usar `.env.example` como referência, sem substituir valores existentes de outras
 variáveis. Nunca adicionar `NEXT_PUBLIC_` à chave secreta
-O cliente não armazena sessão de login; a autenticação com GitHub será uma etapa
-separada. Projeto e tabelas criados; conexão verificada com `getSupabase()` em
-execução no servidor, consultando as duas tabelas com sucesso
+O cliente de dados é separado do cliente de sessão em `lib/auth.ts`, que usa
+`@supabase/ssr`. O login com GitHub permite listar retrospectivas associadas à
+conta em Meus Wrappeds, com acesso protegido por `proxy.ts` e RLS
+Para um banco existente, execute também `supabase/migrations/20261216_user_wrappeds.sql`
+No Supabase Auth, habilite GitHub com as credenciais do OAuth App e permita
+o endereço `SITE_URL/auth/callback` nas URLs de redirecionamento
+No OAuth App do GitHub, use o callback fornecido pelo Supabase, no formato
+`https://SEU-PROJETO.supabase.co/auth/v1/callback`
 Geração real pelo formulário verificada com a retrospectiva de `arielemacedo`
 
 `lib/wrapped.ts` prepara `saveWrapped`, que recebe o ano e um objeto com perfil,
