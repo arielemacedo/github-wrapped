@@ -22,8 +22,8 @@ Verificações: `npm run lint` e `npm run build`
 
 - `app/layout.tsx`: estrutura compartilhada e cabeçalho
 - `app/(site)/page.tsx`: página inicial, em `/`
-- `app/(site)/ranking/page.tsx`: ranking em `/ranking`, com dois Suspense
-  independentes para as listas; consultas e streaming real pendentes do banco
+- `app/(site)/ranking/page.tsx`: ranking em `/ranking`, com duas consultas reais
+  e dois Suspense independentes para as listas
 - `app/(site)/[usuario]/page.tsx`: capa com perfil e ano da retrospectiva salva,
   consultada no Supabase pelo servidor
 - `lib/github.ts`: consulta ao perfil, aos repositórios e aos eventos públicos; módulo restrito
@@ -63,7 +63,7 @@ Verificações: `npm run lint` e `npm run build`
 
 ## Estado atual
 
-Capa com perfil e ano salvos no Supabase; capítulos e ranking ainda provisórios
+Capa e cinco capítulos leem dados salvos; ranking usa visualizações e reações reais
 Formulário da Home gera e salva a retrospectiva de 2026 antes de abrir a capa
 Os cálculos dos repositórios estão preparados, mas ainda não alimentam as telas
 A capa já consulta o Supabase; os capítulos ainda não exibem as métricas salvas
@@ -120,7 +120,7 @@ revalidação pode servir dados anteriores enquanto busca novos em segundo plano
 O `no-store` do fetch interno evita outra camada de cache HTTP: o resultado da
 função, incluindo paginação completa, é o que o Next reutiliza
 Após salvar, a action invalida `wrapped-{usuario}` e `ranking` antes de redirecionar
-Não há cache em funções de gravação. Cache do ranking será integrado com suas consultas
+Não há cache em funções de gravação. As consultas do ranking usam cache com tag `ranking`
 Verificação local com instrumentação temporária: duas requisições HTTP 200 à
 capa executaram uma única consulta ao banco; mensagens reproduzidas pelo cache
 foram distinguidas da execução real. Instrumentação removida após o teste
@@ -285,6 +285,26 @@ Route Handlers usam esse mecanismo porque `updateTag` é exclusivo de actions
 O GET usa o cache da função `getWrapped`, mas sua resposta HTTP não é armazenada
 Falhas devolvem mensagens seguras com status 500; falha na contagem não bloqueia
 o player. A contagem representa aberturas, sem identificar visitantes únicos
+
+## Ranking
+
+`lib/ranking.ts` consulta os dez mais vistos e os dez mais reagidos da edição
+configurada. Ambas as funções usam `use cache`, `cacheLife("minutes")` e tag
+`ranking`, invalidada após geração, atualização, reação e registro de visualização
+Mais vistos são ordenados no banco por views decrescente e usuário crescente
+Mais reagidos consultam `reactions(count)` por retrospectiva, em páginas de 100,
+sem carregar cada reação, ordenam os totais e retornam os dez primeiros
+Empates seguem o nome do usuário; retrospectivas com zero também podem aparecer
+Para um volume muito maior de retrospectivas, a ordenação por reações pode ser
+movida para uma consulta agregada SQL no banco
+
+`components/ranking-list.tsx` exibe links e contagens ou mensagem para lista vazia
+A página usa um componente assíncrono e Suspense separado por lista, permitindo
+que cada consulta seja resolvida independentemente; resultados em cache podem
+estar prontos sem mostrar o carregamento. `ranking/error.tsx` oferece nova tentativa
+Verificados os dados reais e a renovação após uma visualização; cenários
+controlados cobriram paginação, top 10, empates, zero, contagem acima de mil,
+vazio e falhas sem lista parcial. Lint e build passaram
 
 Verificados: GET com dados reais, 404, método incompatível 405 e cinco POSTs
 simultâneos preservando os cinco incrementos. Abertura no navegador somou uma

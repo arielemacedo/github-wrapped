@@ -275,7 +275,10 @@ Requisitos completos em `atividade-github-wrapped.md`
   views e created_at e renovando updated_at; cenários controlados verificaram
   entradas, ausência, falhas e ordem de invalidação
 - Verificada a preservação de reações existentes ao atualizar a retrospectiva
-- Pendente: cache das consultas do ranking
+- Implementado: consultas dos mais vistos e mais reagidos com tag `ranking`
+  e `cacheLife("minutes")`; renovação após visualização verificada
+- Aprendizado sobre ranking: montei o ranking com visualizações e reações salvas,
+  usando consultas independentes e cache para cada lista
 - use cache, cacheLife e cacheTag nas chamadas GitHub e no ranking.
 - Tags por usuário e para ranking; cache público sem cookies ou headers.
 - Garantir que Atualizar consulte dados novos e invalide dados dependentes.
@@ -407,7 +410,7 @@ Requisitos completos em `atividade-github-wrapped.md`
 
 - Base Next.js 16.5.1 com TypeScript, Tailwind CSS e App Router
 - Página inicial e layout compartilhado implementados
-- Página de ranking provisória, com navegação por Link
+- Ranking com mais vistos e mais reagidos reais, cache e duas listas independentes
 - Lint e build verificados; servidor local na porta 3001
 - Consultas ao GitHub e cálculos implementados; conexão ao Supabase verificada
 - Gravação das retrospectivas preparada; integração com as telas ainda pendente

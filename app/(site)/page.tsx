@@ -13,7 +13,6 @@ export default function Home() {
       </Link>
       <div className="mt-4 flex flex-wrap gap-6">
         <Link href="/arielemacedo" className="underline">Ver exemplo: arielemacedo</Link>
-        <Link href="/octocat" className="underline">Ver exemplo: octocat</Link>
       </div>
     </main>
   );
