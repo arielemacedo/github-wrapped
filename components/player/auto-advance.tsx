@@ -76,7 +76,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
   useEffect(() => {
     const player = playerRef.current?.closest(".stories-shell");
     if (index < 0 || !player) return;
-    let gesture: { identifier: number; x: number; y: number } | null = null;
+    let gesture: { identifier: number; x: number; y: number; startedAt: number; moved: boolean } | null = null;
     const blocked = () => Boolean(document.querySelector(
       "dialog[open], [data-story-loading], [data-story-error]",
     ));
@@ -90,7 +90,16 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
         "input, textarea, select, button, a, [contenteditable]:not([contenteditable='false']), [role='slider']",
       )) return;
       const touch = event.touches[0];
-      gesture = { identifier: touch.identifier, x: touch.clientX, y: touch.clientY };
+      gesture = { identifier: touch.identifier, x: touch.clientX, y: touch.clientY, startedAt: performance.now(), moved: false };
+    }
+
+    function onTouchMove(event: TouchEvent) {
+      if (!gesture) return;
+      if (event.touches.length !== 1) return cancelGesture();
+      const touch = event.touches[0];
+      if (Math.hypot(touch.clientX - gesture.x, touch.clientY - gesture.y) > 10) {
+        gesture.moved = true;
+      }
     }
 
     function onAdditionalTouch(event: TouchEvent) {
@@ -105,19 +114,25 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
       if (touch.identifier !== start.identifier) return;
       const deltaX = touch.clientX - start.x;
       const deltaY = touch.clientY - start.y;
-      if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
-
-      const destination = deltaX < 0 ? next : chapters[index - 1];
+      const tap = !start.moved && Math.hypot(deltaX, deltaY) <= 10
+        && performance.now() - start.startedAt <= 350;
+      const swipe = Math.abs(deltaX) >= 50 && Math.abs(deltaX) > Math.abs(deltaY);
+      if (!tap && !swipe) return;
+      const bounds = player!.getBoundingClientRect();
+      const forward = tap ? touch.clientX >= bounds.left + bounds.width / 2 : deltaX < 0;
+      const destination = forward ? next : chapters[index - 1];
       if (destination) router.push(`${base}/${destination}`, { scroll: false });
     }
 
     // O gesto começa somente no player; outro dedo, mesmo fora dele, cancela.
     player.addEventListener("touchstart", onTouchStart as EventListener, { passive: true });
+    player.addEventListener("touchmove", onTouchMove as EventListener, { passive: true });
     player.addEventListener("touchend", onTouchEnd as EventListener, { passive: true });
     window.addEventListener("touchstart", onAdditionalTouch, { passive: true });
     window.addEventListener("touchcancel", cancelGesture, { passive: true });
     return () => {
       player.removeEventListener("touchstart", onTouchStart as EventListener);
+      player.removeEventListener("touchmove", onTouchMove as EventListener);
       player.removeEventListener("touchend", onTouchEnd as EventListener);
       window.removeEventListener("touchstart", onAdditionalTouch);
       window.removeEventListener("touchcancel", cancelGesture);
