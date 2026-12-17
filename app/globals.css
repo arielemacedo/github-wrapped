@@ -2164,3 +2164,19 @@ button:disabled {
   background: #49414f;
   border-radius: 8px;
 }
+.story-ending-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.story-ending-actions .back-link { flex-basis: 100%; justify-content: center; }
+@media (max-width: 640px) {
+  .story-ending-actions > .primary-button,
+  .story-ending-actions > .secondary-button { flex: 1 1 auto; min-height: 44px; }
+}
+

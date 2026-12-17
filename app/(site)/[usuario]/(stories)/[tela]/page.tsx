@@ -17,8 +17,6 @@ export default async function StoryPage({ params }: {
   const { profile, repositories, rhythm } = wrapped.data;
   const featured = repositories.featuredRepository;
   const base = `/${encodeURIComponent(wrapped.username)}`;
-  const previous = chapters[currentIndex - 1];
-  const next = chapters[currentIndex + 1];
   const titles: Record<string, string> = {
     numeros: "Seu GitHub em números", linguagens: "As linguagens que você usa",
     destaque: "Um projeto em destaque", ritmo: "Seu ritmo de atividade", resumo: "Sua retrospectiva",
@@ -82,10 +80,13 @@ export default async function StoryPage({ params }: {
           <WrappedReactions wrappedId={wrapped.id} usuario={wrapped.username} />
         </>
       )}
-      <nav aria-label="Avançar ou voltar nos capítulos" className="story-navigation">
-        <Link href={previous ? `${base}/${previous}` : base} className="back-link">← {previous ? "Anterior" : "Capa"}</Link>
-        <Link href={next ? `${base}/${next}` : `${base}/compartilhar`} className="primary-button">{next ? "Próximo capítulo" : "Compartilhar"} <span aria-hidden="true">→</span></Link>
-      </nav>
+      {tela === "resumo" && (
+        <nav aria-label="Ações ao finalizar a retrospectiva" className="story-ending-actions">
+          <Link href={`${base}/compartilhar`} className="primary-button">Compartilhar <span aria-hidden="true">→</span></Link>
+          <Link href={`${base}/numeros`} scroll={false} className="secondary-button">Ver novamente</Link>
+          <Link href={base} className="back-link">← Voltar à capa</Link>
+        </nav>
+      )}
     </main>
   );
 }

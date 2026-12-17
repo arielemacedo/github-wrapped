@@ -56,7 +56,8 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
     if (index < 0) return;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const space = event.code === "Space";
+      if (!space && event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat || event.defaultPrevented) return;
       if (document.querySelector("dialog[open], [data-story-loading], [data-story-error]")) return;
 
@@ -65,7 +66,12 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
         target.isContentEditable || target.closest("input, textarea, select, [role='slider']")
       )) return;
 
+      if (space && target instanceof Element && target.closest("button, a, [role='button']")) return;
       event.preventDefault();
+      if (space) {
+        if (next) setPaused((value) => !value);
+        return;
+      }
       const destination = event.key === "ArrowLeft" ? chapters[index - 1] : next;
       if (destination) router.push(`${base}/${destination}`, { scroll: false });
     }
@@ -132,6 +138,31 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
       if (destination) router.push(`${base}/${destination}`, { scroll: false });
     }
 
+    let mouseStart: { x: number; y: number } | null = null;
+    function onPointerDown(event: PointerEvent) {
+      mouseStart = null;
+      if (event.pointerType !== "mouse" || event.button !== 0 || blocked()) return;
+      if (event.target instanceof Element && event.target.closest(
+        "input, textarea, select, button, a, [contenteditable]:not([contenteditable='false']), [role='slider']",
+      )) return;
+      mouseStart = { x: event.clientX, y: event.clientY };
+    }
+    function onPointerUp(event: PointerEvent) {
+      const start = mouseStart;
+      mouseStart = null;
+      if (!start || event.pointerType !== "mouse" || event.button !== 0 || blocked()) return;
+      if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10) return;
+      if (window.getSelection()?.toString()) return;
+      const bounds = player!.getBoundingClientRect();
+      const destination = event.clientX >= bounds.left + bounds.width / 2 ? next : chapters[index - 1];
+      if (destination) router.push(`${base}/${destination}`, { scroll: false });
+    }
+    const cancelMouse = () => { mouseStart = null; };
+    player.addEventListener("pointerdown", onPointerDown as EventListener);
+    player.addEventListener("pointerup", onPointerUp as EventListener);
+    window.addEventListener("pointercancel", cancelMouse);
+    window.addEventListener("blur", cancelMouse);
+
     // O gesto começa somente no player; outro dedo, mesmo fora dele, cancela.
     player.addEventListener("touchstart", onTouchStart as EventListener, { passive: true });
     player.addEventListener("touchmove", onTouchMove as EventListener, { passive: true });
@@ -142,6 +173,10 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
     document.addEventListener("visibilitychange", cancelGesture);
     return () => {
       cancelGesture();
+      player.removeEventListener("pointerdown", onPointerDown as EventListener);
+      player.removeEventListener("pointerup", onPointerUp as EventListener);
+      window.removeEventListener("pointercancel", cancelMouse);
+      window.removeEventListener("blur", cancelMouse);
       window.removeEventListener("blur", cancelGesture);
       document.removeEventListener("visibilitychange", cancelGesture);
       player.removeEventListener("touchstart", onTouchStart as EventListener);
@@ -155,12 +190,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
   if (index < 0) return null;
   return (
     <div ref={playerRef} className="story-player">
-      <div className="player-toolbar">
-        <Link href={base} className="text-link">← Capa</Link>
-        <p>{!next ? "Último capítulo — você chegou ao resumo" : paused ? "Avanço automático pausado" : ""}</p>
-        {next && <button type="button" className="player-pause" aria-pressed={paused}
-          onClick={() => setPaused((value) => !value)}>{paused ? "Continuar ▶" : "Pausar Ⅱ"}</button>}
-      </div>
+      <p className="sr-only" role="status">{paused ? "Avanço automático pausado" : "Retrospectiva em reprodução"}</p>
       <nav className="player-progress" aria-label="Capítulos da retrospectiva">
         {chapters.map((chapter, chapterIndex) => (
           <Link key={chapter} href={`${base}/${chapter}`} scroll={false}
