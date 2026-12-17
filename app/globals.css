@@ -2204,3 +2204,64 @@ body:has(.stories-shell) {
 
 /* Limite apenas na página completa de compartilhamento */
 .share-page .share-image-preview { max-width: 400px; margin-inline: auto; }
+
+/* Aproximar o cabeçalho dos capítulos do topo do card */
+.stories-shell .story-content { padding-top: 12px; }
+.stories-shell .story-context { margin-bottom: 8px; }
+.stories-shell .story-heading { margin-bottom: 20px; }
+@media (max-width: 899px) {
+  .stories-shell .story-content { padding-top: 8px; }
+  .stories-shell .story-heading { margin-bottom: 16px; }
+}
+
+/* Encerramento compacto e detalhe superior do resumo */
+.ornaments-resumo .ornament-4 { top: 5%; }
+.story-ending-actions { margin-top: 16px; padding-top: 12px; gap: 8px 16px; }
+.story-ending-actions .story-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.story-replay:hover { color: var(--foreground); }
+.story-ending-actions .back-link { padding: 4px 0; }
+@media (max-width: 899px) {
+  .ornaments-resumo .ornament-4 { top: 4px; }
+}
+@media (max-width: 640px) {
+  .story-ending-actions > .primary-button { flex: 0 1 auto; }
+  .story-ending-actions .story-replay { font-size: 12px; }
+}
+
+/* Reações e ações finais reunidas, sem reservar espaço para mensagem vazia */
+.story-resumo .reaction-form { margin-top: 16px; text-align: center; }
+.story-resumo .reaction-form legend { width: 100%; text-align: center; }
+.story-resumo .reaction-form fieldset > div { justify-content: center; margin-top: 8px; gap: 8px; }
+.story-resumo .reaction-form > p:empty { display: none; }
+.story-resumo .reaction-form > p { margin-top: 6px; min-height: 0; }
+.story-resumo .story-ending-actions { margin-top: 10px; padding-top: 10px; gap: 4px 12px; }
+.story-resumo .story-ending-actions .back-link { flex-basis: auto; min-height: 44px; }
+
+.story-resumo .reaction-form fieldset > div { gap: 14px; }
+.story-resumo .story-ending-actions { margin-top: 18px; padding-top: 16px; gap: 12px 20px; }
+.story-resumo .story-heading { position: relative; padding-right: 48px; }
+.story-resumo .story-heading .story-replay {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text-secondary);
+  border-radius: 50%;
+  font-size: 26px;
+}
+.story-resumo .story-heading .story-replay:hover { color: var(--foreground); background: var(--surface-raised); }
+@media (max-width: 640px) {
+  .story-resumo .reaction-form fieldset > div { gap: 12px; }
+}

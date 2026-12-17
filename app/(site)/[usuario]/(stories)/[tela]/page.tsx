@@ -38,6 +38,11 @@ export default async function StoryPage({ params }: {
         ))}
       </div>
       <header className="story-heading">
+        {tela === "resumo" && (
+          <Link href={`${base}/numeros`} scroll={false} className="story-replay" aria-label="Ver retrospectiva novamente" title="Ver novamente">
+            <span aria-hidden="true">↻</span>
+          </Link>
+        )}
         <p className="story-context">@{wrapped.username} <span>·</span> {wrapped.year}</p>
         <h1>{titles[tela]}</h1>
       </header>
@@ -96,7 +101,6 @@ export default async function StoryPage({ params }: {
       {tela === "resumo" && (
         <nav aria-label="Ações ao finalizar a retrospectiva" className="story-ending-actions">
           <Link href={`${base}/compartilhar`} className="primary-button">Compartilhar <span aria-hidden="true">→</span></Link>
-          <Link href={`${base}/numeros`} scroll={false} className="secondary-button">Ver novamente</Link>
           <Link href={base} className="back-link">← Voltar à capa</Link>
         </nav>
       )}
