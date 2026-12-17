@@ -2265,3 +2265,18 @@ body:has(.stories-shell) {
 @media (max-width: 640px) {
   .story-resumo .reaction-form fieldset > div { gap: 12px; }
 }
+
+/* Mesma altura e alinhamento para as duas ações da capa no celular */
+@media (max-width: 640px) {
+  .cover-card .story-actions { align-items: center; }
+  .cover-card .story-actions > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    line-height: 1.2;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .cover-card .story-actions > .primary-button { width: auto; }
+}
