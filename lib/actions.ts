@@ -27,7 +27,7 @@ export async function reagir(_previousState: ReactionState, formData: FormData):
     return { message: "Não foi possível registrar a reação. Tente novamente" };
   }
 
-  updateTag(`wrapped-${usuario}`);
+  updateTag(`reactions-${usuario}`);
   updateTag("ranking");
   return { message: "Reação registrada" };
 }
@@ -86,7 +86,7 @@ export async function gerarWrapped(
   let wrapped;
   try {
     wrapped = await generateWrapped(usuario, WRAPPED_YEAR);
-    if (wrapped) await rememberWrapped(wrapped.username, WRAPPED_YEAR);
+    if (wrapped) await rememberWrapped(wrapped.id);
   } catch {
     return {
       message: "Não foi possível gerar a retrospectiva agora. Tente novamente",

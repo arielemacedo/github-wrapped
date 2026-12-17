@@ -83,12 +83,12 @@ export async function generateWrapped(usuario: string, year: number) {
     rhythm: calculateActivityRhythm(events),
   };
 
-  await saveWrapped(year, data);
+  const id = await saveWrapped(year, data);
 
-  return { username: profile.login.toLowerCase(), year, data };
+  return { id, username: profile.login.toLowerCase(), year, data };
 }
 
-export async function saveWrapped(year: number, data: WrappedData): Promise<void> {
+export async function saveWrapped(year: number, data: WrappedData): Promise<string> {
   const username = data.profile.login.toLowerCase();
 
   if (!/^[a-zA-Z0-9-]{1,39}$/.test(username)) {
@@ -99,7 +99,7 @@ export async function saveWrapped(year: number, data: WrappedData): Promise<void
     throw new Error("Ano inválido");
   }
 
-  const { error } = await getSupabase()
+  const { data: saved, error } = await getSupabase()
     .from("wrapped")
     .upsert(
       {
@@ -109,9 +109,10 @@ export async function saveWrapped(year: number, data: WrappedData): Promise<void
         updated_at: new Date().toISOString(),
       },
       { onConflict: "username,year" },
-    );
+    ).select("id").single<{ id: string }>();
 
-  if (error) {
+  if (error || !saved) {
     throw new Error("Não foi possível salvar a retrospectiva");
   }
+  return saved.id;
 }

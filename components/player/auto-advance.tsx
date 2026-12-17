@@ -25,6 +25,13 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
   }
 
   useEffect(() => {
+    if (index < 0) return;
+    const previous = chapters[index - 1];
+    if (next) router.prefetch(`${base}/${next}`, { kind: "full" });
+    if (previous) router.prefetch(`${base}/${previous}`, { kind: "full" });
+  }, [base, index, next, router]);
+
+  useEffect(() => {
     if (clock.current.path !== pathname) clock.current = { path: pathname, elapsed: 0 };
     if (!next || paused) return;
     let lastTick = performance.now();
@@ -193,7 +200,7 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
       <p className="sr-only" role="status">{paused ? "Avanço automático pausado" : "Retrospectiva em reprodução"}</p>
       <nav className="player-progress" aria-label="Capítulos da retrospectiva">
         {chapters.map((chapter, chapterIndex) => (
-          <Link key={chapter} href={`${base}/${chapter}`} scroll={false}
+          <Link key={chapter} href={`${base}/${chapter}`} prefetch={true} scroll={false}
             aria-label={`${chapterIndex + 1}. ${chapter}`}
             aria-current={chapterIndex === index ? "step" : undefined}>
             <progress max={100}

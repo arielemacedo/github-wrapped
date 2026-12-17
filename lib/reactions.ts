@@ -8,7 +8,7 @@ export type ReactionCounts = Record<ReactionKind, number>;
 export async function getReactionCounts(wrappedId: string, usuario: string): Promise<ReactionCounts> {
   "use cache";
   cacheLife("minutes");
-  cacheTag(`wrapped-${usuario.toLowerCase()}`);
+  cacheTag(`reactions-${usuario.toLowerCase()}`);
 
   const kinds: ReactionKind[] = ["fogo", "palmas", "uau"];
   const results = await Promise.all(kinds.map(async (kind) => {

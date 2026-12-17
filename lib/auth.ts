@@ -31,14 +31,11 @@ export async function getCurrentUser() {
   return data.user;
 }
 
-export async function rememberWrapped(username: string, year: number) {
+export async function rememberWrapped(wrappedId: string) {
   const user = await getCurrentUser();
   if (!user) return;
   const client = await getAuthClient();
-  const { data: wrapped, error } = await client.from("wrapped")
-    .select("id").eq("username", username).eq("year", year).single();
-  if (error || !wrapped) throw new Error("Não foi possível associar a retrospectiva");
   const { error: saveError } = await client.from("user_wrappeds")
-    .upsert({ user_id: user.id, wrapped_id: wrapped.id }, { onConflict: "user_id,wrapped_id", ignoreDuplicates: true });
+    .upsert({ user_id: user.id, wrapped_id: wrappedId }, { onConflict: "user_id,wrapped_id", ignoreDuplicates: true });
   if (saveError) throw new Error("Não foi possível associar a retrospectiva");
 }
