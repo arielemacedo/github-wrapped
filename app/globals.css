@@ -2250,7 +2250,7 @@ body:has(.stories-shell) {
 .story-resumo .story-heading { position: relative; padding-right: 48px; }
 .story-resumo .story-heading .story-replay {
   position: absolute;
-  top: -8px;
+  top: -16px;
   right: 0;
   display: inline-flex;
   align-items: center;
