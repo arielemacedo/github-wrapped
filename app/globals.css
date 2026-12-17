@@ -2201,3 +2201,6 @@ body:has(.stories-shell) {
     overflow-y: auto;
   }
 }
+
+/* Limite apenas na página completa de compartilhamento */
+.share-page .share-image-preview { max-width: 400px; margin-inline: auto; }
