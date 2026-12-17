@@ -50,23 +50,19 @@ export async function atualizarWrapped(
     return { message: "Usuário inválido para atualização" };
   }
 
-  try {
-    const existing = await getWrapped(usuario, WRAPPED_YEAR);
-    if (!existing) return { message: "Gere a retrospectiva pela página inicial antes de atualizar" };
+  const existing = await getWrapped(usuario, WRAPPED_YEAR);
+  if (!existing) return { message: "Gere a retrospectiva pela página inicial antes de atualizar" };
 
-    updateTag(`github-${usuario}`);
-    const githubLogin = existing.data.profile.login.toLowerCase();
-    if (githubLogin !== usuario) updateTag(`github-${githubLogin}`);
-    const wrapped = await generateWrapped(usuario, WRAPPED_YEAR);
-    if (!wrapped) return { message: "Usuário não encontrado no GitHub; os dados salvos foram mantidos" };
+  updateTag(`github-${usuario}`);
+  const githubLogin = existing.data.profile.login.toLowerCase();
+  if (githubLogin !== usuario) updateTag(`github-${githubLogin}`);
+  const wrapped = await generateWrapped(usuario, WRAPPED_YEAR);
+  if (!wrapped) return { message: "Usuário não encontrado no GitHub; os dados salvos foram mantidos" };
 
-    updateTag(`wrapped-${usuario}`);
-    if (wrapped.username !== usuario) updateTag(`wrapped-${wrapped.username}`);
-    updateTag("ranking");
-    return { message: "Retrospectiva atualizada" };
-  } catch {
-    return { message: "Não foi possível atualizar agora. Tente novamente" };
-  }
+  updateTag(`wrapped-${usuario}`);
+  if (wrapped.username !== usuario) updateTag(`wrapped-${wrapped.username}`);
+  updateTag("ranking");
+  return { message: "Retrospectiva atualizada" };
 }
 
 export async function gerarWrapped(
@@ -83,16 +79,9 @@ export async function gerarWrapped(
     };
   }
 
-  let wrapped;
-  try {
-    wrapped = await generateWrapped(usuario, WRAPPED_YEAR);
-    if (wrapped) await rememberWrapped(wrapped.id);
-  } catch {
-    return {
-      message: "Não foi possível gerar a retrospectiva agora. Tente novamente",
-      usuario,
-    };
-  }
+  // Falhas de API/banco seguem para o error.tsx; validações ficam no formulário.
+  const wrapped = await generateWrapped(usuario, WRAPPED_YEAR);
+  if (wrapped) await rememberWrapped(wrapped.id);
 
   if (!wrapped) {
     return { message: "Usuário não encontrado no GitHub", usuario };

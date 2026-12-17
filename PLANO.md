@@ -1,6 +1,6 @@
 # Plano — GitHub Wrapped
 
-**Status:** Implementação concluída; publicação e entrega pendentes
+**Status:** Implementação publicada; vídeo gravado, publicação do vídeo e entrega a confirmar
 
 ## Objetivo
 
@@ -145,5 +145,6 @@ Requisitos completos em [`atividade-github-wrapped.md`](atividade-github-wrapped
 - [x] Código no repositório com `PLANO.md` e `supabase/schema.sql`
 - [x] Atualizar `README.md` com a tabela `requisito → arquivo(s)`
 - [x] `npm run lint` e `npm run build` passando sem erros
-- [ ] Deploy na Vercel com variáveis de ambiente configuradas
-- [ ] Vídeo no YouTube com avaliação crítica do Next.js e entrega dos links no Classroom (até 16/12/2026)
+- [x] Deploy na Vercel com variáveis de ambiente configuradas — https://github-wrapped-rust.vercel.app
+- [x] Vídeo gravado
+- [ ] Publicar o vídeo no YouTube e entregar os links no Classroom
