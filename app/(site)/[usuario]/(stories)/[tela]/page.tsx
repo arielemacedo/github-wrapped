@@ -22,8 +22,21 @@ export default async function StoryPage({ params }: {
     destaque: "Um projeto em destaque", ritmo: "Seu ritmo de atividade", resumo: "Sua retrospectiva",
   };
 
+  const ornaments: Record<string, string[]> = {
+    numeros: ["+", "☆", "#", "+"],
+    linguagens: ["{ }", "</>", ";", "( )"],
+    destaque: ["✦", "☆", "✧", "✧"],
+    ritmo: ["∿", "↗", "∿", "∿"],
+    resumo: ["✧", "✦", "☆", "✧"],
+  };
+
   return (
     <main className={`story-content story-${tela}`}>
+      <div className={`story-ornaments ornaments-${tela}`} aria-hidden="true">
+        {ornaments[tela].map((symbol, index) => (
+          <span key={index} className={`ornament-${index + 1}`}>{symbol}</span>
+        ))}
+      </div>
       <header className="story-heading">
         <p className="story-context">@{wrapped.username} <span>·</span> {wrapped.year}</p>
         <h1>{titles[tela]}</h1>
@@ -38,7 +51,7 @@ export default async function StoryPage({ params }: {
           <p className="panel-caption">Um retrato do seu perfil no momento da geração</p>
         </section>
       ) : tela === "linguagens" ? (
-        <section aria-label="Ranking de linguagens" className="chapter-panel">
+        <section aria-label="Ranking de linguagens" className="chapter-panel languages-panel">
           <p className="panel-description">As cinco principais, por quantidade de repositórios</p>
           {repositories.topLanguages.length ? (
             <ol className="language-list">
