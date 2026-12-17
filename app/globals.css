@@ -1917,8 +1917,8 @@ button:disabled {
   }
 }
 
-.stories-shell>*:not(.player-header) {
-  animation: storyEnter 0.35s ease-out;
+.story-content > :not(.story-ornaments) {
+  animation: storyEnter 0.25s ease-out;
 }
 
 .reaction-form button:hover:not(:disabled) {
@@ -1927,7 +1927,7 @@ button:disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stories-shell>*:not(.player-header) {
+  .story-content > :not(.story-ornaments) {
     animation: none;
   }
 
