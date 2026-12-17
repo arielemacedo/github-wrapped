@@ -31,7 +31,7 @@ export default async function StoryPage({ params }: {
   };
 
   return (
-    <main className={`story-content story-${tela}`}>
+    <main key={tela} className={`story-content story-${tela}`}>
       <div className={`story-ornaments ornaments-${tela}`} aria-hidden="true">
         {ornaments[tela].map((symbol, index) => (
           <span key={index} className={`ornament-${index + 1}`}>{symbol}</span>

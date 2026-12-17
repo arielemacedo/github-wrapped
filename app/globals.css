@@ -1908,7 +1908,7 @@ button:disabled {
 @keyframes storyEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(12px);
   }
 
   to {
@@ -1918,7 +1918,7 @@ button:disabled {
 }
 
 .story-content > :not(.story-ornaments) {
-  animation: storyEnter 0.25s ease-out;
+  animation: storyEnter 0.45s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .reaction-form button:hover:not(:disabled) {
@@ -2194,5 +2194,10 @@ body:has(.stories-shell) {
   scrollbar-color: #49414f transparent;
 }
 @media (max-width: 899px) {
-  .stories-shell { height: calc(100dvh - 80px - env(safe-area-inset-top)); }
+  .stories-shell {
+    height: auto;
+    max-height: calc(100dvh - 100px - env(safe-area-inset-top));
+    margin: 20px auto;
+    overflow-y: auto;
+  }
 }
