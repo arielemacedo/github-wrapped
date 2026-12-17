@@ -36,3 +36,10 @@ export async function ShareContent({ usuario }: { usuario: string }) {
     </div>
   );
 }
+
+export async function ShareContentFromParams({ params }: {
+  params: Promise<{ usuario: string }>;
+}) {
+  const { usuario } = await params;
+  return <ShareContent usuario={usuario} />;
+}

@@ -1,13 +1,14 @@
-import { ShareContent } from "@/components/share-content";
+import { Suspense } from "react";
+import { ShareContentFromParams } from "@/components/share-content";
 
-export default async function SharePage({ params }: {
+export default function SharePage({ params }: {
   params: Promise<{ usuario: string }>;
 }) {
-  const { usuario } = await params;
-
   return (
     <main className="route-page share-page">
-      <ShareContent usuario={usuario} />
+      <Suspense fallback={<p role="status">Carregando compartilhamento…</p>}>
+        <ShareContentFromParams params={params} />
+      </Suspense>
     </main>
   );
 }

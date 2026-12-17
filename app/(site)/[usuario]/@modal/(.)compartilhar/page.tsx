@@ -1,13 +1,15 @@
-import { ShareContent } from "@/components/share-content";
+import { Suspense } from "react";
+import { ShareContentFromParams } from "@/components/share-content";
 import { ShareModal } from "@/components/player/share-modal";
 
-export default async function ShareModalPage({ params }: {
+export default function ShareModalPage({ params }: {
   params: Promise<{ usuario: string }>;
 }) {
-  const { usuario } = await params;
   return (
     <ShareModal>
-      <ShareContent usuario={usuario} />
+      <Suspense fallback={<p role="status">Carregando compartilhamento…</p>}>
+        <ShareContentFromParams params={params} />
+      </Suspense>
     </ShareModal>
   );
 }

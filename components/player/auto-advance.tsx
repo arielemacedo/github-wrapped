@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { chapters } from "@/lib/chapters";
 import Link from "next/link";
 
@@ -23,6 +23,13 @@ export function AutoAdvance({ usuario }: { usuario: string }) {
   if (progress.path !== pathname) {
     setProgress({ path: pathname, percent: 0 });
   }
+
+  useLayoutEffect(() => {
+    if (index < 0) return;
+    const shell = playerRef.current?.closest(".stories-shell");
+    if (shell) shell.scrollTop = 0;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [index, pathname]);
 
   useEffect(() => {
     if (index < 0) return;

@@ -2174,3 +2174,25 @@ body:has(.stories-shell) {
   .story-ornaments .ornament-2 { bottom: max(16px, env(safe-area-inset-bottom)); right: 12px; font-size: 42px; }
   .story-ornaments .ornament-3 { bottom: max(24px, env(safe-area-inset-bottom)); left: 12px; font-size: 34px; }
 }
+
+/* Reservar a área da imagem evita salto durante a geração da prévia */
+.share-image-preview { width: 100%; margin: 24px auto 16px; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--surface); }
+.share-image-preview img { display: block; width: 100%; height: auto; }
+.share-image-preview p { padding: 24px; color: var(--text-secondary); }
+.share-image-buttons { justify-content: center; }
+.share-link-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.share-link-row .share-input { flex: 1; margin: 0; }
+.share-form .share-copy-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-raised); color: var(--foreground); }
+.share-dialog { scrollbar-width: thin; scrollbar-color: #49414f transparent; }
+.share-dialog::-webkit-scrollbar { width: 5px; }
+.share-dialog::-webkit-scrollbar-thumb { background: #49414f; border-radius: 8px; }
+/* A moldura mantém sua posição; capítulos longos rolam dentro dela */
+.stories-shell {
+  height: calc(100dvh - 144px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #49414f transparent;
+}
+@media (max-width: 899px) {
+  .stories-shell { height: calc(100dvh - 80px - env(safe-area-inset-top)); }
+}
